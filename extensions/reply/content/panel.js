@@ -215,7 +215,9 @@
   async function use(i) {
     const text = (root.querySelector(`[data-t="${i}"]`) || {}).value || S.drafts[i];
     const c = S.sel; if (!c) return;
-    const box = c.isPost ? (document.contains(c.box) && c.box.isConnected ? c.box : A.findPostBox()) : await A.openReply(c);
+    // TikTok: Aurora never clicks or types in TikTok's page (TikTok treats that as a bot and stops loading comments). It copies; you paste.
+    const tiktok = A.platformId() === 'tiktok';
+    const box = tiktok ? null : c.isPost ? (document.contains(c.box) && c.box.isConnected ? c.box : A.findPostBox()) : await A.openReply(c);
     if (box && await A.setText(box, text)) {
       logUse('inserted', text, i);
       S.done = '✓ Inserted. Read it, change anything you like, then press Send yourself.'; if (!S.queue) { S.open = false; S.view = 'list'; } render();
@@ -223,7 +225,8 @@
     } else {
       let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
       logUse('copied', text, i);
-      S.done = A.platformId() === 'tiktok' ? (copied ? 'Copied ✓ ' : '') + 'TikTok needs you to type in its box yourself: ' + (c.isPost ? 'click inside the comment box' : 'click Reply on the comment, click inside the box') + ' and press Ctrl+V (Cmd+V on a Mac).' : (copied ? 'Copied. ' : '') + (c.isPost ? 'I could not fill the comment box by myself. Click inside it and I will fill it in for you — or press Ctrl+V to paste.' : 'I could not open that comment\'s reply box by myself. Click Reply on the comment, click inside its box, and I will fill it in for you — or press Ctrl+V to paste.');
+      S.done = A.platformId() === 'tiktok' ? (copied ? 'Copied ✓ ' : '') + 'Now paste it on TikTok: ' + (c.isPost ? 'click inside the comment box' : 'click Reply on the comment, click inside the box') + ' and press Ctrl+V (Cmd+V on a Mac).' : (copied ? 'Copied. ' : '') + (c.isPost ? 'I could not fill the comment box by myself. Click inside it and I will fill it in for you — or press Ctrl+V to paste.' : 'I could not open that comment\'s reply box by myself. Click Reply on the comment, click inside its box, and I will fill it in for you — or press Ctrl+V to paste.');
+      if (tiktok) { render(); toast(S.done); return; }
       S.waiting = true; render();
       const el = await A.waitForBox(45000); S.waiting = false;
       if (el && await A.setText(el, text)) { logUse('inserted', text, i); S.done = '✓ Inserted. Read it, change anything you like, then press Send yourself.'; if (!S.queue) { S.open = false; S.view = 'list'; } render(); toast(S.done); }
