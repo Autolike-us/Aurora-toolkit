@@ -89,6 +89,7 @@ const { FB, IG, TT } = require('./fixtures.cjs');
   check('a refused draft shows the reason and "Open settings" works', /key in the settings/.test(await pg.textContent('.err')) && (await msgs('openOptions')).length >= 1);
   await open('https://www.facebook.com/sunrisebakery/posts/1', FB, { state: STATE, draft: { ok: false, status: 'quota', message: 'You have used all 1500 drafts for this month. They renew on November 1.', usage: { used: 1500, limit: 1500 } } });
   await pg.click('button.pill'); await pg.locator('[data-draft="0"]').click(); await pg.waitForSelector('.err');
+  await pg.waitForFunction(() => /1500 of 1500/.test(document.querySelector('#aurora-reply-host').shadowRoot.querySelector('.hd').textContent), null, { timeout: 2000 }).catch(() => {});
   check('quota used up: a calm message with the renewal date, and no drafts', /renew on November 1/.test(await pg.textContent('.err')) && (await pg.locator('textarea.dt').count()) === 0 && /1500 of 1500/.test(await pg.textContent('.hd')));
 
   // Instagram + pick mode
@@ -195,5 +196,11 @@ const { FB, IG, TT } = require('./fixtures.cjs');
   check('Alt+R still opens Reply even when the button is hidden', (await pg.locator('.panel').count()) === 1);
   await open('https://www.facebook.com/sunrisebakery/posts/1', FB, { state: { ...STATE, ui: { hidden: true } }, draft: OK });
   check('a hidden button stays hidden on the next page', (await pg.evaluate(() => getComputedStyle(document.getElementById('aurora-reply-host')).display)) === 'none');
+  // TikTok closes its comments when it sees a click or focus change outside them: Aurora's buttons must not cause either
+  await open('https://www.facebook.com/sunrisebakery/posts/1', FB, { state: STATE, draft: OK });
+  await pg.evaluate(() => { const i = document.createElement('input'); i.id = 'pagebox'; document.body.append(i); i.focus(); window.__outside = 0; for (const ev of ['mousedown', 'click']) document.addEventListener(ev, () => { window.__outside++; }); });
+  await pg.click('button.pill'); await pg.waitForTimeout(120);
+  const guard = await pg.evaluate(() => ({ outside: window.__outside, focus: document.activeElement && document.activeElement.id }));
+  check('clicking Aurora buttons is invisible to the page and keeps the page box focused (TikTok comments stay open)', guard.outside === 0 && guard.focus === 'pagebox');
   await b.close(); done();
 })();

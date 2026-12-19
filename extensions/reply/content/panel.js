@@ -18,6 +18,10 @@
   host.id = 'aurora-reply-host';
   host.style.cssText = 'all:initial;position:fixed;right:18px;bottom:18px;z-index:2147483646';
   const root = host.attachShadow({ mode: 'open' });
+  /* Keep the page's own reply box focused and its comment panel open while our buttons are used (TikTok closes its comments
+     when it sees a click or focus change outside them). Buttons never take focus; the page never sees clicks made inside Aurora. */
+  host.addEventListener('mousedown', (e) => { const t = e.composedPath()[0]; if (t && t.closest && t.closest('button,[role=button],a,summary,.pill,.hx') && !t.closest('input,textarea,select')) e.preventDefault(); });
+  for (const ev of ['mousedown', 'mouseup', 'click', 'touchstart']) host.addEventListener(ev, (e) => e.stopPropagation());
   root.innerHTML = `<style>
     :host{all:initial}*{box-sizing:border-box}
     .w{font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1a1612;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
