@@ -136,7 +136,7 @@
         body += S.drafts.map((d, i) => `<div class="d"><textarea class="dt" data-t="${i}" rows="2">${esc(d)}</textarea><div class="bar"><button class="b p" data-use="${i}">${c.isPost ? 'Use this comment' : 'Use this reply'}</button><button class="b" data-copy="${i}">Copy</button><button class="b" data-save="${i}" title="Add to the examples of how you write">＋ My style</button></div></div>`).join('');
         if (S.quick.length) body += `<div class="note">⚡ Your quick replies</div><div class="chips">${S.quick.slice(0, 8).map((q, i) => `<button class="chip" data-quick="${i}" title="${esc(q.text)}">${esc(q.title)}</button>`).join('')}</div>`;
         if (S.queue && S.done && /Inserted/.test(S.done)) body = body.replace('<div class="ok">', '<div class="bar"><button class="b p" id="qnext">Next comment ›  (Alt+N)</button></div><div class="ok">');
-        if (S.drafts.length || S.error) body += `<div class="bar"><button class="b${S.error && S.error.status === 'empty' ? ' p' : ''}" id="again">${S.error && S.error.status === 'empty' ? '✦ Write' : '↻ Write new ones'}</button></div>`;
+        if (S.drafts.length || S.error) body += `${S.stale ? '<div class="note" id="stalenote">Style changed. Press <b>↻ Write new ones</b> to use it (uses credits).</div>' : ''}<div class="bar"><button class="b${(S.error && S.error.status === 'empty') || S.stale ? ' p' : ''}" id="again">${S.error && S.error.status === 'empty' ? '✦ Write' : '↻ Write new ones'}</button></div>`;
       }
     }
     W.innerHTML = `<div class="panel"><div class="hd"><div class="lg">✦</div><h1>Aurora Reply<small>${esc(usageText())}</small></h1><button class="x" id="close" aria-label="Close">×</button></div><div class="bd">${body}</div><div class="ft"><span>You read, edit and send every reply yourself.${S.ui && S.ui.pos ? ' <a class="l" id="resetpos" title="Put the Reply button back in the bottom-right corner">Reset button place</a>' : ''}</span><a class="l" id="report" title="Something not working?">Report a problem</a></div></div>`;
@@ -195,7 +195,7 @@
     draft({ isPost: true, el: box, box, author: post.author, text: post.caption, post });
   }
   async function draft(c) {
-    S.sel = c; S.view = 'draft'; S.loading = true; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = '';
+    S.stale = false; S.sel = c; S.view = 'draft'; S.loading = true; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = '';
     const post = c.isPost ? c.post : A.postContext(A.postScope(c.el)); S.postRead = c.isPost ? '' : post.caption || ''; render();
     A.scrollTo(c.el, true);
     if (c.orig) { try { await A.revealOriginal(c); } catch (_) {} render(); }
@@ -271,7 +271,7 @@
     else if (t.id === 'optKey' || t.id === 'optVoice') ask('openOptions');
     else if (t.dataset.draft != null) draft(S.comments[+t.dataset.draft]);
     else if (t.dataset.count) { S.count = +t.dataset.count; ask('setUi', { count: S.count }); render(); }
-    else if (t.dataset.tone) { if (S.sel && S.sel.isPost) { S.postTone = t.dataset.tone; ask('setUi', { postTone: S.postTone }); } else { S.tone = t.dataset.tone; ask('setUi', { tone: S.tone }); } render(); if (S.drafts.length || S.error) draft(S.sel); }
+    else if (t.dataset.tone) { if (S.sel && S.sel.isPost) { S.postTone = t.dataset.tone; ask('setUi', { postTone: S.postTone }); } else { S.tone = t.dataset.tone; ask('setUi', { tone: S.tone }); } if (S.drafts.length) S.stale = true; render(); }
     else if (t.dataset.quick != null) { const q = S.quick[+t.dataset.quick]; if (q) { const m = {}; Object.keys(S.qmark).forEach((k) => { m[+k + 1] = S.qmark[k]; }); S.qmark = m; S.qmark[0] = true; S.drafts = [q.text, ...S.drafts]; render(); } }
     else if (t.dataset.use != null) use(+t.dataset.use);
     else if (t.dataset.copy != null) { try { await navigator.clipboard.writeText(root.querySelector(`[data-t="${t.dataset.copy}"]`).value); t.textContent = 'Copied ✓'; logUse('copied', root.querySelector(`[data-t="${t.dataset.copy}"]`).value, +t.dataset.copy); } catch (_) { t.textContent = 'Select & copy'; } }

@@ -10,6 +10,8 @@ const { FB, IG, TT } = require('./fixtures.cjs');
   let cs = await find();
   check('Facebook: finds every comment and reply once, with author and clean text', cs.length === 3 && cs[0].author === 'Maya K' && cs[0].text === 'Do you deliver on Sundays?' && cs[1].author === 'Sunrise Bakery' && cs[1].text === 'Hi Maya! Tuesday to Saturday only.' && cs[2].author === 'Tom B' && /whole loaf/.test(cs[2].text), JSON.stringify(cs));
   check('Facebook: the parent comment does not swallow its nested reply', !/Tuesday/.test(cs[0].text));
+  const st = await pg.evaluate(() => ['Friday, December 18, 2026 at 1:55 PM 5k para los tamales', 'viernes, 18 de diciembre de 2026 a las 13:55 hola', 'May 5, 2026 was great'].map(AuroraReplyAdapters.stripStamp));
+  check('a date tooltip in front of a comment is removed, a comment that starts with a date is kept', st[0] === '5k para los tamales' && st[1] === 'hola' && st[2] === 'May 5, 2026 was great', JSON.stringify(st));
   let pc = await pg.evaluate(() => AuroraReplyAdapters.postContext());
   check('Facebook: reads the post caption and author', pc.caption === 'Fresh sourdough today!' && pc.author === 'Sunrise Bakery', JSON.stringify(pc));
   // a post opened over the feed (dialog): read the post in the dialog, never the feed post behind it

@@ -135,9 +135,12 @@ Facebook, Instagram and TikTok only allow people to open accounts themselves, so
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
 - Upload `dist/aurora-reply-1.2.2.zip`.
 
-## 9. Version 1.2.6 (includes 1.2.3–1.2.5) — what changed
+## 9. Version 1.2.7 (includes 1.2.3–1.2.6) — what changed
+- Changing the reply style no longer writes new drafts (and spends credits) by itself; the user presses Write.
+- A date tooltip stuck in front of a picked comment is removed.
+- Replies under posts about hardship stay serious, even with a funny style (server-side rule).
 - Replies can answer from the post: when a post is opened over the feed, Aurora reads that post (before, it could read the feed post behind it). The panel shows "From the post:" so the user sees what was read.
 - TikTok: "Use this reply" copies the reply; the user clicks TikTok's reply box and pastes (Ctrl+V). Aurora no longer clicks or types inside TikTok's page.
 - Clicks inside the Aurora panel no longer reach the page, and the credit count in the panel header no longer shows an older number.
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
-- Upload `dist/aurora-reply-1.2.6.zip`.
+- Upload `dist/aurora-reply-1.2.7.zip`.

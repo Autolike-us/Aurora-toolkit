@@ -33,6 +33,9 @@
     }
     return out;
   }
+  // a date/time tooltip Facebook keeps inside the comment ("Friday, December 18, 2026 at 1:55 PM", "viernes, 18 de diciembre de 2026 a las 13:55")
+  const STAMP = /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4},?\s+(?:at\s+)?\d{1,2}:\d{2}(?:\s*[ap]\.?\s?m\.?)?|^(?:(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo),?\s+)?\d{1,2}\s+de\s+[a-zé]+\s+de\s+\d{4},?\s+(?:a las\s+)?\d{1,2}:\d{2}(?:\s*[ap]\.?\s?m\.?)?/i;
+  A.stripStamp = (t) => String(t || '').replace(STAMP, '').replace(/^[\s,·]+/, '');
   /** The comment's own words: walk the text, skipping nested replies (parts that hold a different Reply button). */
   function parse(container, lab) {
     const others = replyLabels(container).filter((l) => l !== lab && !l.contains(lab) && !lab.contains(l));
@@ -50,7 +53,7 @@
     const authorEl = Array.from(container.querySelectorAll('a[href]')).find((a) => { const t = txt(a); return t && t.length <= 80 && !ACTION.test(t) && !/^(https?:|www\.)/i.test(t) && !/^@/.test(t) && !(a.parentElement && Array.from(function* () { let p = a; while (p && p !== container) { yield p; p = p.parentElement; } }()).some(foreign)); });
     const author = txt(authorEl).replace(/\s+/g, ' ');
     const body = pieces.filter((p) => !(authorEl && authorEl.contains(p.node)) && p.t !== author && !ACTION.test(p.t)).map((p) => p.t);
-    return { author, text: body.join(' ').replace(/\s+/g, ' ').trim() };
+    return { author, text: A.stripStamp(body.filter((t) => !(STAMP.test(t) && !A.stripStamp(t).trim())).join(' ').replace(/\s+/g, ' ').trim()) };
   }
   function containerFor(btn, scope) {
     for (let el = btn.parentElement, i = 0; el && el !== scope.parentElement && i < 10; el = el.parentElement, i++) {
