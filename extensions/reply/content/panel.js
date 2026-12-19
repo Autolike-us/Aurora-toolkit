@@ -195,15 +195,14 @@
     draft({ isPost: true, el: box, box, author: post.author, text: post.caption, post });
   }
   async function draft(c) {
-    S.sel = c; S.view = 'draft'; S.loading = true; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = ''; render();
+    S.sel = c; S.view = 'draft'; S.loading = true; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = '';
+    const post = c.isPost ? c.post : A.postContext(A.postScope(c.el)); S.postRead = c.isPost ? '' : post.caption || ''; render();
     A.scrollTo(c.el, true);
     if (c.orig) { try { await A.revealOriginal(c); } catch (_) {} render(); }
     if (!c.isPost && !c.text && !S.hint.trim()) { // a photo / sticker / emoji-only comment: say what to answer, then write
       S.loading = false; S.error = { message: 'This comment has no text I can read (it may be a photo, sticker or emoji). Type what the reply should say in the box below — for example “thank them for the photo” — then press Write.', status: 'empty' }; render();
       const h = root.querySelector('#hint'); if (h) h.focus(); return;
     }
-    const post = c.isPost ? c.post : A.postContext(A.postScope(c.el));
-    S.postRead = post.caption || '';
     const r = await ask('draft', { platform: A.platformId(), mode: c.isPost ? 'post' : 'reply', tone: c.isPost ? curTone(c) : (S.tone || undefined), quality: S.quality ? 'best' : 'standard', hint: S.hint, comment: c.isPost ? { text: '', author: '' } : { text: c.text || '(no text: a photo, sticker or emoji. Follow the owner hint.)', author: c.author }, post, count: nReplies() });
     S.loading = false;
     if (r.usage) { S.usage = r.usage; S.usageAt = Date.now(); }

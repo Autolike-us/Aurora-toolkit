@@ -134,3 +134,10 @@ Facebook, Instagram and TikTok only allow people to open accounts themselves, so
 - The ✦ Reply button on the page can be dragged to another corner and hidden with a small ×; it comes back from a checkbox in the toolbar popup or with Alt+R.
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
 - Upload `dist/aurora-reply-1.2.2.zip`.
+
+## 9. Version 1.2.6 (includes 1.2.3–1.2.5) — what changed
+- Replies can answer from the post: when a post is opened over the feed, Aurora reads that post (before, it could read the feed post behind it). The panel shows "From the post:" so the user sees what was read.
+- TikTok: "Use this reply" copies the reply; the user clicks TikTok's reply box and pastes (Ctrl+V). Aurora no longer clicks or types inside TikTok's page.
+- Clicks inside the Aurora panel no longer reach the page, and the credit count in the panel header no longer shows an older number.
+- **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
+- Upload `dist/aurora-reply-1.2.6.zip`.
