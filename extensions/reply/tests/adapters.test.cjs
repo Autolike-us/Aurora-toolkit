@@ -12,6 +12,15 @@ const { FB, IG, TT } = require('./fixtures.cjs');
   check('Facebook: the parent comment does not swallow its nested reply', !/Tuesday/.test(cs[0].text));
   let pc = await pg.evaluate(() => AuroraReplyAdapters.postContext());
   check('Facebook: reads the post caption and author', pc.caption === 'Fresh sourdough today!' && pc.author === 'Sunrise Bakery', JSON.stringify(pc));
+  // a post opened over the feed (dialog): read the post in the dialog, never the feed post behind it
+  await load('https://www.facebook.com/groups/1/permalink/2/', '<!doctype html><body><div role="main"><div role="article"><h3><a href="/x">Feed Page</a></h3><div data-ad-rendering-role="story_message"><div dir="auto">Feed post behind the dialog about cats</div></div></div></div>'
+    + '<div role="dialog"><div role="article"><h2><a href="/pc">PC Builder</a></h2><div data-ad-rendering-role="story_message"><div dir="auto">Gabinete: Be Quiet! Pure Base 501 Black. Full ATX build.</div></div>'
+    + '<div role="article" aria-label="Comment by Daniel"><a href="/d">Daniel</a><div dir="auto">bro es full atx ese case? que marca es</div><div role="button">Like</div><div role="button">Reply</div></div></div></div></body>');
+  pc = await pg.evaluate(() => AuroraReplyAdapters.postContext());
+  check('Facebook: with a post open in a dialog, the caption comes from that post, not the feed behind it', /Be Quiet/.test(pc.caption) && !/cats/.test(pc.caption), JSON.stringify(pc));
+  pc = await pg.evaluate(() => { const c = AuroraReplyAdapters.findComments()[0]; return AuroraReplyAdapters.postContext(AuroraReplyAdapters.postScope(c.el)); });
+  check('Facebook: a reply reads the post its comment belongs to', /Be Quiet/.test(pc.caption), JSON.stringify(pc));
+  await load('https://www.facebook.com/sunrisebakery/posts/1', FB);
   const pick = await pg.evaluate(() => { const t = document.querySelector('#c2 [dir=auto]'); const c = AuroraReplyAdapters.commentFromElement(t); const none = AuroraReplyAdapters.commentFromElement(document.querySelector('#list')); return { a: c && c.author, none: none === null }; });
   check('Facebook: clicking a comment picks that comment, clicking the list picks nothing', pick.a === 'Tom B' && pick.none);
   const fbIns = await pg.evaluate(async () => {
@@ -162,5 +171,10 @@ const { FB, IG, TT } = require('./fixtures.cjs');
   check('rich editor that draws the edit late: the reply lands exactly once (not typed again by a second method)', dup.ok1 && dup.after1.model === 'Thanks so much!' && dup.after1.dom === 'Thanks so much!', JSON.stringify(dup));
   check('rich editor: choosing another draft replaces the first instead of stacking them', dup.ok2 && dup.after2.model === 'See you Saturday 🥖', JSON.stringify(dup.after2));
   check('a second rich box also gets the text once; a plain editable box still works', dup.ok3 && dup.m3 === 'Hello there' && dup.ok4 && dup.n === 'Plain box works', JSON.stringify(dup));
+  // TikTok: bringing a comment into view scrolls only the comment list, never the video feed around it (that changes the video)
+  await load('https://www.tiktok.com/@x/video/1', '<!doctype html><body style="margin:0"><div id="feed" style="height:600px;overflow-y:scroll"><div style="height:2000px;position:relative"><div id="list" style="position:absolute;top:0;height:400px;width:300px;overflow-y:auto">'
+    + Array.from({ length: 30 }, (_, i) => '<div style="height:60px" id="c' + i + '">comment ' + i + '</div>').join('') + '</div></div></div></body>');
+  const sc = await pg.evaluate(() => { AuroraReplyAdapters.scrollTo(document.getElementById('c25')); return { feed: document.getElementById('feed').scrollTop, list: document.getElementById('list').scrollTop }; });
+  check('TikTok: a comment is scrolled into view inside the comment list only, the video feed does not move', sc.feed === 0 && sc.list > 0, JSON.stringify(sc));
   await b.close(); done();
 })();

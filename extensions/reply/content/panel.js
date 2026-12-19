@@ -126,6 +126,7 @@
       const c = S.sel;
       if (S.queue) body += `<div class="bar"><span class="note" style="flex:1"><b>Queue ${S.queue.i + 1} of ${S.queue.list.length}</b></span><button class="b" id="qskip">Skip ›</button><button class="b" id="qstop">Stop</button></div>`;
       body += `<div class="bar">${S.queue ? '' : '<button class="b" id="back">← All comments</button>'}</div><div class="q"><b>${c.isPost ? 'Post by ' + esc(c.author || 'this account') : esc(c.author) + ' wrote'}</b>${esc(!c.text ? '(No text found — add a hint below about what the post shows.)' : c.text.length > 300 ? c.text.slice(0, 300) + '…' : c.text)}</div>`;
+      if (!c.isPost) body += `<div class="note" id="postread" title="${esc(S.postRead || '')}">${S.postRead ? '<b>From the post:</b> ' + esc(S.postRead.length > 140 ? S.postRead.slice(0, 140) + '…' : S.postRead) : 'I could not read the post’s text. If the answer is in the post, add it in the box below.'}</div>`;
       body += `<div class="chips">${(c.isPost ? POST_TONES : TONES).map(([id, l]) => `<button class="chip ${(curTone(c) === id) ? 'on' : ''}" data-tone="${id}">${l}</button>`).join('')}</div>`;
       body += `<input class="h" id="hint" maxlength="200" placeholder="${c.isPost ? 'Optional: what should the comment say? e.g. congratulate them, ask where it was taken' : 'Optional: what should the reply say? e.g. thank them and mention Saturday'}" value="${esc(S.hint)}"><div class="row"><span>${c.isPost ? 'Options:' : 'Replies:'}</span><div class="chips">${[1, 2, 3].map((k) => `<button class="chip ${nReplies() === k ? 'on' : ''}" data-count="${k}">${k}</button>`).join('')}</div><span class="note">uses ${nReplies()} draft${nReplies() > 1 ? 's' : ''}</span></div><div class="row"><label><input type="checkbox" id="best" ${S.quality ? 'checked' : ''}> Best quality (slower)</label></div>`;
       if (S.loading) body += `<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="note">Writing ${c.isPost ? (nReplies() === 1 ? 'a comment' : nReplies() + ' comments') : (nReplies() === 1 ? 'a reply' : nReplies() + ' replies')} in your voice…</div>`;
@@ -147,7 +148,8 @@
   function scan() { S.comments = A.findComments(); if (S.sel && !document.contains(S.sel.el)) S.sel = null; }
   function applyUi(ui) { S.ui = ui || {}; place(S.ui.pos); hidden = !!S.ui.hidden; applyVis(); }
   async function refreshState() {
-    const q = await ask('quickList'); S.quick = (q && q.quick) || []; S.state = await ask('getState'); if (S.state && S.state.usage) S.usage = S.state.usage;
+    const t0 = Date.now(); // a draft answered while this was loading has the newer count: keep it
+    const q = await ask('quickList'); S.quick = (q && q.quick) || []; S.state = await ask('getState'); if (S.state && S.state.usage && !(S.usageAt > t0)) S.usage = S.state.usage;
     // the style and number of replies chosen last time stay chosen (only filled in until the person changes them here)
     const ui = (S.state && S.state.ui) || {};
     applyUi(ui);
@@ -194,16 +196,17 @@
   }
   async function draft(c) {
     S.sel = c; S.view = 'draft'; S.loading = true; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = ''; render();
-    try { c.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
+    A.scrollTo(c.el, true);
     if (c.orig) { try { await A.revealOriginal(c); } catch (_) {} render(); }
     if (!c.isPost && !c.text && !S.hint.trim()) { // a photo / sticker / emoji-only comment: say what to answer, then write
       S.loading = false; S.error = { message: 'This comment has no text I can read (it may be a photo, sticker or emoji). Type what the reply should say in the box below — for example “thank them for the photo” — then press Write.', status: 'empty' }; render();
       const h = root.querySelector('#hint'); if (h) h.focus(); return;
     }
-    const post = c.isPost ? c.post : A.postContext();
+    const post = c.isPost ? c.post : A.postContext(A.postScope(c.el));
+    S.postRead = post.caption || '';
     const r = await ask('draft', { platform: A.platformId(), mode: c.isPost ? 'post' : 'reply', tone: c.isPost ? curTone(c) : (S.tone || undefined), quality: S.quality ? 'best' : 'standard', hint: S.hint, comment: c.isPost ? { text: '', author: '' } : { text: c.text || '(no text: a photo, sticker or emoji. Follow the owner hint.)', author: c.author }, post, count: nReplies() });
     S.loading = false;
-    if (r.usage) S.usage = r.usage;
+    if (r.usage) { S.usage = r.usage; S.usageAt = Date.now(); }
     if (r.ok) { S.hid = r.historyId || ''; S.qmark = {}; S.drafts = r.drafts.map((d) => d.text); S.flag = r.flag || 'none'; S.note = r.note || ''; } else S.error = { message: r.message || 'Something went wrong.', status: r.status, upgrade: r.upgrade || '' };
     render();
     if (c.isPost && S.error && S.error.status === 'empty') { const h = root.querySelector('#hint'); if (h) h.focus(); }

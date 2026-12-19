@@ -38,6 +38,7 @@ const { FB, IG, TT } = require('./fixtures.cjs');
   await pg.locator('[data-tone="playful"]').click(); await pg.waitForSelector('textarea.dt');
   const d2 = (await msgs('draft'))[1];
   check('choosing a tone writes new drafts with that tone', d2.tone === 'playful');
+  check('the draft view shows what Aurora read from the post', /From the post:.*Fresh sourdough today!/.test(await pg.textContent('#postread')));
   await pg.fill('#hint', 'mention Saturday'); await pg.locator('#best').check(); await pg.click('#again'); await pg.waitForSelector('textarea.dt');
   const d3 = (await msgs('draft'))[2];
   check('a hint and "Best quality" are sent along', d3.hint === 'mention Saturday' && d3.quality === 'best');
