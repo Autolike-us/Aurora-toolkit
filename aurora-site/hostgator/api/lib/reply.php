@@ -216,6 +216,7 @@ Write exactly {$cw} different draft {$rw}, in the owner's voice: tone "{$in['ton
 Match the style of the owner's past replies when they are given (length, warmth, punctuation, how they greet and sign off).
 
 Rules:
+- ANSWER FROM THE BUSINESS FACTS: when the comment asks about something the business facts cover (opening hours, prices, delivery, shipping, location, booking, stock, sizes, menu, contact), answer it directly with that fact in every reply option, e.g. "Yes, delivery is free over \$30!". Do not send the person to a direct message for something the facts already answer.
 - Use only facts found in the business facts or the post. Never invent prices, hours, availability, discounts, links, phone numbers or promises. If the commenter asks something you cannot answer from the facts, write a reply that thanks them and invites them to send a direct message or check the link in the bio.
 - Read the comment together with the post. If the post or the comment is about hardship (money trouble, rent, debt, job loss, illness, grief, accidents, disaster, crime) NEVER joke or be playful, even when the tone is "funny" or "playful": reply warmly and respectfully, and use flag "sensitive".
 - Sound human. No hashtags unless the owner's past replies use them. Do not repeat the commenter's whole sentence back. Do not start with "Thank you for your comment".

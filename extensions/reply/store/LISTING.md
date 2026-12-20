@@ -135,12 +135,13 @@ Facebook, Instagram and TikTok only allow people to open accounts themselves, so
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
 - Upload `dist/aurora-reply-1.2.2.zip`.
 
-## 9. Version 1.2.7 (includes 1.2.3–1.2.6) — what changed
-- Changing the reply style no longer writes new drafts (and spends credits) by itself; the user presses Write.
-- A date tooltip stuck in front of a picked comment is removed.
-- Replies under posts about hardship stay serious, even with a funny style (server-side rule).
-- Replies can answer from the post: when a post is opened over the feed, Aurora reads that post (before, it could read the feed post behind it). The panel shows "From the post:" so the user sees what was read.
-- TikTok: "Use this reply" copies the reply; the user clicks TikTok's reply box and pastes (Ctrl+V). Aurora no longer clicks or types inside TikTok's page.
-- Clicks inside the Aurora panel no longer reach the page, and the credit count in the panel header no longer shows an older number.
+## 9. Version 1.2.8 (includes 1.2.3–1.2.7) — what changed
+- New sites start at 1 reply per comment. The first time, the panel shows the style and count and waits for **✦ Write** before spending any credit.
+- Replies answer from the owner's business facts (hours, delivery, prices) when the comment asks about them (server-side prompt rule). The panel shows which facts are used, or prompts the owner to add them.
+- A key the server rejects is shown as "Your key was not accepted" in the panel and the toolbar popup, instead of the previous trial numbers.
+- The floating Reply button is hidden on pages with no comments and no comment box. A hidden button can be brought back from the panel footer (Alt+R) as well as the popup.
+- TikTok: a one-time note explains that Aurora copies the reply and the user pastes it.
+- From 1.2.7: changing the style no longer re-writes drafts by itself; date tooltips are stripped from picked comments; hardship posts get serious replies even with a funny style.
+- From 1.2.3–1.2.6: Aurora reads the opened post (shown as "From the post:"); TikTok is copy-only, with no clicks or typing in TikTok's page; panel clicks don't reach the page.
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
-- Upload `dist/aurora-reply-1.2.7.zip`.
+- Upload `dist/aurora-reply-1.2.8.zip`. Upload `dist/aurora-reply-server-1.2.8.zip` (`api/lib/reply.php`) to the server **before** testing.

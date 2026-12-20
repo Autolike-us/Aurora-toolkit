@@ -95,6 +95,7 @@
 
   /* ---------- rendering ---------- */
   function usageText() {
+    if (S.state && S.state.keyBad) return 'Key not accepted';
     const u = S.usage; if (!u) return 'Drafts in your voice';
     if (!u.plan) return `${u.used} of ${u.limit} drafts used this month`;
     const name = { trial: 'Free trial', free: 'Free plan', subscription: 'Subscription' }[u.plan] || '';
@@ -104,10 +105,12 @@
   function render() {
     const n = S.comments.length;
     applyVis();
+    if (!S.open && !n && !A.findPostBox()) { W.innerHTML = ''; return; } // nothing to reply to here (a home page, a profile grid): no button
     if (!S.open) { W.innerHTML = `<div class="pillw"><button class="pill" id="open" title="Drag to move"><i>✦</i>Reply${n ? ` <b>${n}</b>` : ''}</button><button class="hx" id="hide" title="Hide this button (bring it back from the Aurora Reply toolbar icon, or press Alt+R)" aria-label="Hide the Reply button">×</button></div>`; return; }
     let body = '';
     const st = S.state || {};
     if (st.ok && !st.hasKey) body += `<div class="warn"><b>One quick step:</b> add your Aurora Reply key. <a class="l" id="optKey">Open settings</a></div>`;
+    else if (st.ok && st.keyBad) body += `<div class="err"><b>Your key was not accepted.</b> ${esc(st.keyBad.message || 'Check it in the settings.')} Nothing is written until it works. <a class="l" id="optKey">Open settings</a></div>`;
     else if (st.ok && !st.voiceReady) body += `<div class="note">💡 It writes better when it knows you. <a class="l" id="optVoice">Teach it your voice</a> (30 seconds).</div>`;
     if (st.ok && st.profiles && st.profiles.items.length > 1) body += `<div class="row"><label>Voice: <select class="h" id="profile" style="width:auto">${st.profiles.items.map((p) => `<option value="${esc(p.id)}" ${p.id === st.profiles.active ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label></div>`;
     if (S.done) body += `<div class="ok">${esc(S.done)}</div>`;
@@ -127,9 +130,12 @@
       if (S.queue) body += `<div class="bar"><span class="note" style="flex:1"><b>Queue ${S.queue.i + 1} of ${S.queue.list.length}</b></span><button class="b" id="qskip">Skip ›</button><button class="b" id="qstop">Stop</button></div>`;
       body += `<div class="bar">${S.queue ? '' : '<button class="b" id="back">← All comments</button>'}</div><div class="q"><b>${c.isPost ? 'Post by ' + esc(c.author || 'this account') : esc(c.author) + ' wrote'}</b>${esc(!c.text ? '(No text found — add a hint below about what the post shows.)' : c.text.length > 300 ? c.text.slice(0, 300) + '…' : c.text)}</div>`;
       if (!c.isPost) body += `<div class="note" id="postread" title="${esc(S.postRead || '')}">${S.postRead ? '<b>From the post:</b> ' + esc(S.postRead.length > 140 ? S.postRead.slice(0, 140) + '…' : S.postRead) : 'I could not read the post’s text. If the answer is in the post, add it in the box below.'}</div>`;
+      if (!c.isPost) { const facts = ((S.state && S.state.voice && S.state.voice.about) || '').trim(); body += facts ? `<div class="note" id="factsnote" title="${esc(facts)}"><b>Your facts are used:</b> ${esc(facts.length > 70 ? facts.slice(0, 70) + '…' : facts)} <a class="l" id="optVoice">Edit</a></div>` : `<div class="note" id="factsnote">No business facts saved, so replies cannot mention your hours, prices or delivery. <a class="l" id="optVoice">Add your facts</a></div>`; }
+      if (A.platformId() === 'tiktok' && !(S.ui && S.ui.tiktokNote)) body += `<div class="warn" id="tknote"><b>On TikTok you paste the reply yourself.</b> “Use this reply” copies it; then click Reply on the comment, click in the box and press Ctrl+V (Cmd+V on a Mac). TikTok stops loading comments when an extension types for you. <a class="l" id="tkok">Got it</a></div>`;
       body += `<div class="chips">${(c.isPost ? POST_TONES : TONES).map(([id, l]) => `<button class="chip ${(curTone(c) === id) ? 'on' : ''}" data-tone="${id}">${l}</button>`).join('')}</div>`;
       body += `<input class="h" id="hint" maxlength="200" placeholder="${c.isPost ? 'Optional: what should the comment say? e.g. congratulate them, ask where it was taken' : 'Optional: what should the reply say? e.g. thank them and mention Saturday'}" value="${esc(S.hint)}"><div class="row"><span>${c.isPost ? 'Options:' : 'Replies:'}</span><div class="chips">${[1, 2, 3].map((k) => `<button class="chip ${nReplies() === k ? 'on' : ''}" data-count="${k}">${k}</button>`).join('')}</div><span class="note">uses ${nReplies()} draft${nReplies() > 1 ? 's' : ''}</span></div><div class="row"><label><input type="checkbox" id="best" ${S.quality ? 'checked' : ''}> Best quality (slower)</label></div>`;
-      if (S.loading) body += `<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="note">Writing ${c.isPost ? (nReplies() === 1 ? 'a comment' : nReplies() + ' comments') : (nReplies() === 1 ? 'a reply' : nReplies() + ' replies')} in your voice…</div>`;
+      if (S.pre) body += `<div class="note" id="prenote">Choose the style and how many replies, then press <b>✦ Write</b>. Each reply uses 1 credit. (Only asked the first time — after that Aurora writes as soon as you pick a comment, with these choices.)</div><div class="bar"><button class="b p" id="write1">✦ Write</button></div>`;
+      else if (S.loading) body += `<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="note">Writing ${c.isPost ? (nReplies() === 1 ? 'a comment' : nReplies() + ' comments') : (nReplies() === 1 ? 'a reply' : nReplies() + ' replies')} in your voice…</div>`;
       else {
         if (S.error) body += `<div class="err">${esc(S.error.message)}${S.error.status === 'no_key' || S.error.status === 'invalid' || S.error.status === 'wrong_plan' ? ' <a class="l" id="optKey">Open settings</a>' : ''}${S.error.upgrade ? ' <a class="l" id="upgrade">Get more replies ↗</a>' : ''}</div>`;
         if (S.flag !== 'none') body += `<div class="warn"><b>${{ spam: 'This looks like spam.', abusive: 'This looks abusive.', sensitive: 'This one may need you personally.' }[S.flag]}</b> ${esc(S.note)}</div>`;
@@ -139,7 +145,7 @@
         if (S.drafts.length || S.error) body += `${S.stale ? '<div class="note" id="stalenote">Style changed. Press <b>↻ Write new ones</b> to use it (uses credits).</div>' : ''}<div class="bar"><button class="b${(S.error && S.error.status === 'empty') || S.stale ? ' p' : ''}" id="again">${S.error && S.error.status === 'empty' ? '✦ Write' : '↻ Write new ones'}</button></div>`;
       }
     }
-    W.innerHTML = `<div class="panel"><div class="hd"><div class="lg">✦</div><h1>Aurora Reply<small>${esc(usageText())}</small></h1><button class="x" id="close" aria-label="Close">×</button></div><div class="bd">${body}</div><div class="ft"><span>You read, edit and send every reply yourself.${S.ui && S.ui.pos ? ' <a class="l" id="resetpos" title="Put the Reply button back in the bottom-right corner">Reset button place</a>' : ''}</span><a class="l" id="report" title="Something not working?">Report a problem</a></div></div>`;
+    W.innerHTML = `<div class="panel"><div class="hd"><div class="lg">✦</div><h1>Aurora Reply<small>${esc(usageText())}</small></h1><button class="x" id="close" aria-label="Close">×</button></div><div class="bd">${body}</div><div class="ft"><span>You read, edit and send every reply yourself.${hidden ? ' <a class="l" id="unhide" title="Show the ✦ Reply button on pages again">Show the Reply button again</a>' : ''}${S.ui && S.ui.pos ? ' <a class="l" id="resetpos" title="Put the Reply button back in the bottom-right corner">Reset button place</a>' : ''}</span><a class="l" id="report" title="Something not working?">Report a problem</a></div></div>`;
     root.querySelectorAll('textarea.dt').forEach(grow);
   }
   const grow = (t) => { t.style.height = 'auto'; t.style.height = Math.min(220, t.scrollHeight) + 'px'; };
@@ -159,7 +165,7 @@
   }
   function highlight(el, on) { if (!el) return; el.style.outline = on ? '2px solid #f97316' : ''; el.style.outlineOffset = on ? '2px' : ''; }
 
-  const nReplies = () => S.count || (S.state && S.state.voice && +S.state.voice.count) || 3;
+  const nReplies = () => S.count || (S.state && S.state.voice && +S.state.voice.count) || 1;
   const unanswered = () => S.comments.filter((c) => !c.replied && !c.own && !(S.state && S.state.voice && S.state.voice.name && c.author.toLowerCase() === String(S.state.voice.name).toLowerCase()));
   function queueGo(step) {
     const q = S.queue; if (!q) return;
@@ -195,6 +201,11 @@
     draft({ isPost: true, el: box, box, author: post.author, text: post.caption, post });
   }
   async function draft(c) {
+    S.pre = false;
+    if (!(S.ui && S.ui.introDone) && !S.queue && !S.drafts.length) { // the very first time: show the choices first, write nothing yet
+      S.sel = c; S.view = 'draft'; S.loading = false; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = ''; S.pre = true;
+      const post = c.isPost ? c.post : A.postContext(A.postScope(c.el)); S.postRead = c.isPost ? '' : post.caption || ''; render(); A.scrollTo(c.el, true); return;
+    }
     S.stale = false; S.sel = c; S.view = 'draft'; S.loading = true; S.error = null; S.drafts = []; S.flag = 'none'; S.note = ''; S.done = '';
     const post = c.isPost ? c.post : A.postContext(A.postScope(c.el)); S.postRead = c.isPost ? '' : post.caption || ''; render();
     A.scrollTo(c.el, true);
@@ -252,6 +263,7 @@
     const t = e.target.closest('button, a'); if (!t) return;
     if (t.id === 'resetpos') { place(null); S.ui = { ...(S.ui || {}), pos: null }; savePos(null); render(); }
     else if (t.id === 'hide') { hidden = true; ask('setUi', { hidden: true }); render(); }
+    else if (t.id === 'unhide') { hidden = false; ask('setUi', { hidden: false }); render(); }
     else if (t.id === 'open' && dragged) { /* the click that ends a drag */ }
     else if (t.id === 'open') { S.open = true; scan(); S.view = 'list'; render(); refreshState().then(render); }
     else if (t.id === 'close') { S.open = false; render(); }
@@ -259,6 +271,8 @@
     else if (t.id === 'pick') pickOn();
     else if (t.id === 'back') { if (S.sel && S.sel.isPost) S.hint = ''; S.view = 'list'; S.queue = null; S.error = null; render(); }
     else if (t.id === 'again') draft(S.sel);
+    else if (t.id === 'write1') { S.ui = { ...(S.ui || {}), introDone: true }; ask('setUi', { introDone: true }); draft(S.sel); }
+    else if (t.id === 'tkok') { S.ui = { ...(S.ui || {}), tiktokNote: true }; ask('setUi', { tiktokNote: true }); render(); }
     else if (t.id === 'upgrade') window.open((S.error && S.error.upgrade) || 'https://getaurorastudios.com/reply/#plans', '_blank', 'noopener');
     else if (t.id === 'report') report();
     else if (t.id === 'repTg') reportVia('tg');
@@ -297,7 +311,8 @@
 
   /* show the launcher only where there are comments to reply to */
   let timer = null;
-  const rescanSoon = () => { clearTimeout(timer); timer = setTimeout(() => { if (S.pick) return; const before = S.comments.length; scan(); if (S.view === 'list' || !S.open) { if (!S.open && before === S.comments.length) return; render(); } }, 900); };
+  let hadBox = false;
+  const rescanSoon = () => { clearTimeout(timer); timer = setTimeout(() => { if (S.pick) return; const before = S.comments.length; scan(); const box = !!A.findPostBox(); const boxChanged = box !== hadBox; hadBox = box; if (S.view === 'list' || !S.open) { if (!S.open && before === S.comments.length && !boxChanged) return; render(); } }, 900); };
   new MutationObserver(rescanSoon).observe(document.body, { childList: true, subtree: true });
   document.documentElement.appendChild(host);
   scan(); render();
