@@ -1,6 +1,6 @@
 {
   "name": "aurora-reply",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "private": true,
   "scripts": {
     "test": "node tests/adapters.test.cjs && node tests/panel.test.cjs && node tests/options.test.cjs && node tests/write.test.cjs",

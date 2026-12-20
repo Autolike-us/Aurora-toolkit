@@ -162,6 +162,7 @@
     }
     // the page's own description, only where the page IS one post (a photo, video, reel or post page) — never on a feed
     if (!caption && (!scope || /\/(photo|photos|posts|videos|watch|reel|reels|permalink|story)\b|[?&](story_fbid|fbid|v)=/.test(location.pathname + location.search))) { const m = document.querySelector('meta[property="og:description"]'); caption = (m && m.content) || ''; }
+    caption = caption.replace(/\s+/g, ' ').replace(/(?:^|\s)(?:\S\s){7,}\S(?=\s|$)/g, ' ');
     return { caption: caption.replace(/\s+/g, ' ').trim().slice(0, 800), author: author.replace(/\s+/g, ' ').trim().slice(0, 80) };
   };
 

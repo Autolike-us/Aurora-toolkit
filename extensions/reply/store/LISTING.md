@@ -135,7 +135,8 @@ Facebook, Instagram and TikTok only allow people to open accounts themselves, so
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
 - Upload `dist/aurora-reply-1.2.2.zip`.
 
-## 9. Version 1.2.8 (includes 1.2.3–1.2.7) — what changed
+## 9. Version 1.2.9 (includes 1.2.3–1.2.8) — what changed
+- 1.2.9: a voice the user changed or cleared is saved over the backup instead of being replaced by the old backup; the panel hint is followed (server rule); scrambled hidden Facebook text is no longer read as the post.
 - New sites start at 1 reply per comment. The first time, the panel shows the style and count and waits for **✦ Write** before spending any credit.
 - Replies answer from the owner's business facts (hours, delivery, prices) when the comment asks about them (server-side prompt rule). The panel shows which facts are used, or prompts the owner to add them.
 - A key the server rejects is shown as "Your key was not accepted" in the panel and the toolbar popup, instead of the previous trial numbers.
@@ -144,4 +145,4 @@ Facebook, Instagram and TikTok only allow people to open accounts themselves, so
 - From 1.2.7: changing the style no longer re-writes drafts by itself; date tooltips are stripped from picked comments; hardship posts get serious replies even with a funny style.
 - From 1.2.3–1.2.6: Aurora reads the opened post (shown as "From the post:"); TikTok is copy-only, with no clicks or typing in TikTok's page; panel clicks don't reach the page.
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
-- Upload `dist/aurora-reply-1.2.8.zip`. Upload `dist/aurora-reply-server-1.2.8.2.zip` (`api/lib/reply.php`) to the server **before** testing. 1.2.8.1–1.2.8.2 add: the owner hint in the panel box is followed in every draft.
+- Upload `dist/aurora-reply-1.2.9.zip`. Upload `dist/aurora-reply-server-1.2.8.2.zip` (`api/lib/reply.php`) to the server **before** testing. 1.2.8.1–1.2.8.2 add: the owner hint in the panel box is followed in every draft.

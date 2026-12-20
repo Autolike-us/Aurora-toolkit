@@ -68,7 +68,7 @@
       const rem = clean(r.data), remSig = sig(rem), curSig = sig(cur);
       if (curSig === remSig) { await set({ syncMeta: { at: r.updatedAt, sig: curSig }, syncState: { at: Date.now(), ok: true } }); return { ok: true }; }
       const dirty = curSig !== meta.sig;
-      if (hasContent(cur) && dirty) return S.push();
+      if (dirty && (hasContent(cur) || meta.sig)) return S.push(); // their own change wins, even a cleared box
       await set({ profiles: rem.profiles, activeProfile: rem.activeProfile, voice: rem.profiles[rem.activeProfile].voice || {}, quick: rem.quick, syncMeta: { at: r.updatedAt, sig: remSig }, syncState: { at: Date.now(), ok: true, restored: true } });
       return { ok: true, restored: true };
     },
