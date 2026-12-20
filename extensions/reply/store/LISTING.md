@@ -144,4 +144,4 @@ Facebook, Instagram and TikTok only allow people to open accounts themselves, so
 - From 1.2.7: changing the style no longer re-writes drafts by itself; date tooltips are stripped from picked comments; hardship posts get serious replies even with a funny style.
 - From 1.2.3–1.2.6: Aurora reads the opened post (shown as "From the post:"); TikTok is copy-only, with no clicks or typing in TikTok's page; panel clicks don't reach the page.
 - **No new permission, no new host, no data change.** Single purpose, description and data-usage answers are unchanged.
-- Upload `dist/aurora-reply-1.2.8.zip`. Upload `dist/aurora-reply-server-1.2.8.1.zip` (`api/lib/reply.php`) to the server **before** testing. 1.2.8.1 adds: the owner hint in the panel box is followed in every draft.
+- Upload `dist/aurora-reply-1.2.8.zip`. Upload `dist/aurora-reply-server-1.2.8.2.zip` (`api/lib/reply.php`) to the server **before** testing. 1.2.8.1–1.2.8.2 add: the owner hint in the panel box is followed in every draft.

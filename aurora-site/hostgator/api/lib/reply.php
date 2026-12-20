@@ -233,7 +233,8 @@ TXT;
     $parts[] = "<comment_{$n}>\nFrom: " . ($in['commenter'] ?: 'a follower') . "\n{$in['comment']}\n</comment_{$n}>";
     if ($in['hint'] !== '') $parts[] = "<owner_hint_{$n}>\n{$in['hint']}\n</owner_hint_{$n}>";
     $again = strtolower($in['language']) === 'auto' ? ' Reply in the same language as the comment above, even if the profile and past replies are in another language.' : ' Reply in ' . $in['language'] . '.';
-    return [$system, "Draft {$cw} {$rw} to the comment below.{$again}\n\n" . implode("\n\n", $parts)];
+    $must = $in['hint'] !== '' ? "\nThe owner's instruction for this reply, which every draft MUST follow (see <owner_hint_{$n}>): " . $in['hint'] . ". If it is about something in the business facts, give that fact." : '';
+    return [$system, "Draft {$cw} {$rw} to the comment below.{$again}{$must}\n\n" . implode("\n\n", $parts)];
 }
 
 
