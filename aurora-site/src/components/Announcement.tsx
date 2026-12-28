@@ -1,13 +1,14 @@
 import Link from 'next/link';
-import { launchEndLabel, offerActive } from '@/lib/pricing';
+import { PRICE_BUNDLE_LAUNCH, TRIAL_DAYS, launchEnd, launchEndLabel, offerActive } from '@/lib/pricing';
+import { WhileOffer } from './WhileOffer';
 
 export function Announcement() {
-  const now = new Date(), launch = offerActive(now);
   return (
     <div className="announcement">
       <span className="dot" />
-      <b>{launch ? 'LAUNCH OFFER' : 'FREE 3-DAY TRIAL'}</b>
-      <span className="detail">{launch ? `All three studios for $10/month — price locked while you stay. Offer ends ${launchEndLabel()}.` : 'Try all three studios free for 3 days. No card needed.'}</span>
+      <WhileOffer endsAt={launchEnd().toISOString()} active={offerActive()}
+        on={<><b>LAUNCH OFFER</b><span className="detail">All three studios for ${PRICE_BUNDLE_LAUNCH}/month<span className="more"> — price locked while you stay. Offer ends {launchEndLabel()}.</span></span></>}
+        off={<><b>FREE {TRIAL_DAYS}-DAY TRIAL</b><span className="detail">All three studios<span className="more">, no card needed.</span></span></>} />
       <Link href="/pricing">See pricing</Link>
     </div>
   );

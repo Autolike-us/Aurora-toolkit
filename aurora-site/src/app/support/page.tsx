@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { SUPPORT } from '@/lib/support';
 
-export const metadata: Metadata = { title: 'Support & ideas', description: 'Report a bug, request a feature or share an idea for any Aurora extension or the website — on Telegram or by email.' };
+import { pageMeta } from '@/lib/seo';
+export const metadata: Metadata = pageMeta({ title: 'Support & ideas', description: 'Report a bug, request a feature or share an idea for any Aurora extension or the website — on Telegram or by email.', path: '/support/' });
 
 export default function Support() {
   return (
@@ -24,6 +25,9 @@ export default function Support() {
           <a className="btn lg" href={`mailto:${SUPPORT.email}`}>Write to support</a>
         </article>
       </div>
+
+      <h2 style={{ margin: '56px 0 10px', fontSize: 30 }}>A studio stopped or skipped something?</h2>
+      <p className="muted" style={{ maxWidth: 760 }}>Open its dashboard and press <b>Check Facebook</b>, <b>Check Instagram</b> or <b>Check TikTok</b> in the menu. It shows which parts of the site Aurora still recognises, and it clicks nothing. If you see a captcha or a security check, solve it yourself and wait a day before you go on.</p>
 
       <h2 style={{ margin: '56px 0 18px', fontSize: 30 }}>How to report a bug so we can fix it fast</h2>
       <div className="dlsteps">

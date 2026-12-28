@@ -6,6 +6,10 @@ export interface Product {
   name: string;
   short: string;
   tagline: string;
+  /** One or two sentences under the headline of the studio's own page. */
+  intro: string;
+  /** What this studio offers besides its actions. */
+  tools: { icon: string; title: string; text: string }[];
   accent: string;
   accent2: string;
   actions: string[];
@@ -18,23 +22,50 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: 'facebook', slug: 'facebook', name: 'Aurora for Facebook', short: 'Facebook', accent: '#1877f2', accent2: '#2bb673',
-    tagline: 'Walk your feed like a person: react, comment, share, follow and more — in place, at your pace.',
-    actions: ['React (all 7 reactions)', 'Comment', 'Share', 'Follow', 'Unfollow', 'Send friend requests', 'Join groups'],
-    highlights: ['Works through pages, profiles, groups and hashtags', 'Finds the first post you have not handled and acts on it', 'Skips already-reacted posts automatically'],
+    tagline: 'Look after your posts, groups and customers on Facebook.',
+    intro: 'React, comment, share and follow at a calm pace. See which group posts were published, who asked for a price and which posts work best. You approve the list before anything is sent.',
+    actions: ['React (all 7 reactions)', 'Comment', 'Share', 'Follow', 'Unfollow', 'Send friend requests', 'Join groups', 'Prepare posts for your groups'],
+    highlights: ['Works through pages, profiles, groups, hashtags and your home feed', 'Reads each group’s rules before you post there', 'Finds people in your groups who ask for what you offer'],
+    tools: [
+      { icon: '👥', title: 'Group notes and rules', text: 'Note which groups allow selling, and on which days. Aurora reads the group rules first and leaves out groups that ban promotion.' },
+      { icon: '📬', title: 'Group results', text: 'See which of your group posts are published, waiting, declined or removed.' },
+      { icon: '🔎', title: 'Customer finder', text: 'Looks in your own groups for words such as “looking for”, “busco” or “recommend”, and lists who asked.' },
+      { icon: '💬', title: 'Reply helper', text: 'Lists new comments on your own profile or Page with a suggested answer. You check it, paste it and send it.' },
+      { icon: '🏷️', title: 'Lead list', text: 'People who wrote “price”, “info” or your own words, in a list you can download.' },
+      { icon: '📈', title: 'My best posts', text: 'Your 30 newest posts sorted by reactions, comments and shares, with a CSV download.' },
+    ],
     site: 'facebook.com', zip: 'aurora-facebook-latest.zip',
   },
   {
     id: 'instagram', slug: 'instagram', name: 'Aurora for Instagram', short: 'Instagram', accent: '#d62976', accent2: '#ef8430',
-    tagline: 'Open a profile, like the first post, press Next, repeat — exactly the way you would by hand.',
-    actions: ['Like', 'Comment', 'Follow', 'Unfollow'],
-    highlights: ['In-place profile walk through the post popup', 'Sources: profiles, followers, following, hashtags, locations, commenters, likers', 'Post-age and skip-video filters'],
+    tagline: 'Like, comment and follow on Instagram, with care.',
+    intro: 'Choose who and what: profiles, hashtags, places, or people who used certain words in a comment. Aurora shows you the list first, and you approve it.',
+    actions: ['Like', 'Comment', 'Follow', 'Follow + like', 'Unfollow'],
+    highlights: ['Sources: profiles, followers, following, hashtags, places, commenters, likers and your home feed', 'Shows who does not follow you back', 'Skips private accounts, big accounts and old posts if you want'],
+    tools: [
+      { icon: '↔️', title: 'Unfollow helper', text: 'Reads your two lists and shows who does not follow you back. You tick the names.' },
+      { icon: '🗣️', title: 'Commenters by words', text: 'Only people who used your words in a comment. The preview shows what each person wrote.' },
+      { icon: '🎯', title: 'Account filters', text: 'Skip private accounts, accounts without a photo or posts, and accounts with too many followers.' },
+      { icon: '💬', title: 'Reply helper', text: 'Lists new comments on your newest posts with a suggested answer in English or Spanish. You send it yourself.' },
+      { icon: '📈', title: 'My posts', text: 'Your newest posts by likes and comments, with a CSV download.' },
+      { icon: '📅', title: 'No old posts', text: 'Skip posts older than the number of days you choose. Aurora says how many it left out, and why.' },
+    ],
     site: 'instagram.com', zip: 'aurora-instagram-latest.zip',
   },
   {
     id: 'tiktok', slug: 'tiktok', name: 'Aurora for TikTok', short: 'TikTok', accent: '#fe2c55', accent2: '#25f4ee',
-    tagline: 'Like, comment and follow across creators, hashtags and comment sections with a steady, human rhythm.',
-    actions: ['Like', 'Comment', 'Follow', 'Unfollow'],
-    highlights: ['Sources: profiles, followers, following, hashtags, video commenters', 'Daily action cap and per-step delay', 'Live target list with skip'],
+    tagline: 'Like, comment and follow on TikTok, at a calm pace.',
+    intro: 'Work through creators, hashtags, the Explore page or the people in a comment section, and see which of your own videos do best. Aurora shows you the list first, and you approve it.',
+    actions: ['Like', 'Comment', 'Follow', 'Follow + like', 'Unfollow'],
+    highlights: ['Sources: profiles, followers, following, hashtags, Explore and video commenters', 'Your videos by views, likes and likes per 100 views', 'Skips private accounts, big accounts and old videos if you want'],
+    tools: [
+      { icon: '📈', title: 'My videos', text: 'Your videos by views, likes or likes per 100 views, with a CSV download.' },
+      { icon: '🗣️', title: 'Commenters by words', text: 'Only people who used your words in a comment. The preview shows what each person wrote.' },
+      { icon: '🎯', title: 'Account filters', text: 'Skip private accounts, accounts without a photo or videos, and accounts with too many followers.' },
+      { icon: '💬', title: 'Reply helper', text: 'Lists new comments on your newest videos with a suggested answer in English or Spanish. You send it yourself.' },
+      { icon: '📅', title: 'No old videos', text: 'Skip videos older than the number of days you choose. Aurora says how many it left out, and why.' },
+      { icon: '🔁', title: 'A different comment each time', text: 'Write several comments. The preview shows which comment goes on which video.' },
+    ],
     site: 'tiktok.com', zip: 'aurora-tiktok-latest.zip',
   },
 ];
@@ -43,18 +74,21 @@ export const PRODUCT_IDS = PRODUCTS.map(p => p.id);
 export const getProduct = (id: string) => PRODUCTS.find(p => p.id === id);
 
 export const COMMON_FEATURES = [
-  { icon: '👁', title: 'Preview first', text: 'Every task starts in Preview. Aurora shows what it would do without sending a single like, comment or follow, and you choose when to go live.' },
-  { icon: '🧭', title: 'Human pacing', text: 'Configurable delays, random variation, typed-out comments and a daily action cap keep activity steady and calm.' },
-  { icon: '🛡', title: 'Safety stops', text: 'It is built to pause on captchas, warnings and unexpected pages, and it does not repeat an action it is unsure about. No tool can remove platform risk, so keep your limits sensible.' },
-  { icon: '📊', title: 'Live progress', text: 'Target 2 of 5, next in 24s, a live target list, and a one-click “skip this target”.' },
-  { icon: '💾', title: 'Saved setups', text: 'Save any configuration, reload it in one click, or reset the whole form to factory defaults.' },
-  { icon: '🔒', title: 'Your data stays yours', text: 'Everything runs in your own browser and logged-in tab, and Aurora never asks for your social passwords. Only your licence check contacts our server.' },
+  { icon: '👁', title: 'Preview first', text: 'Every task starts in Preview. Aurora names each post, video or person it found, and sends nothing.' },
+  { icon: '✅', title: 'You approve the list', text: 'Untick what you do not want and change a comment if you like. Only the lines you ticked are done.' },
+  { icon: '🌱', title: 'Slow start', text: 'On by default: at most 10 live actions a day in week 1, then 15, 20 and 25. After that your own daily limit applies.' },
+  { icon: '🛡', title: 'Stops on warnings', text: 'A captcha or security check stops the task, and live tasks stay off for 24 hours. No tool can remove platform risk, so keep your numbers low.' },
+  { icon: '🚫', title: 'Never touch list', text: 'Friends, customers and competitors that every task leaves alone.' },
+  { icon: '📊', title: 'What Aurora really did', text: 'Every real action with its date, person, text and result, on your computer, with a CSV download.' },
+  { icon: '✚', title: 'Check the site', text: 'One button shows which parts of Facebook, Instagram or TikTok Aurora still recognises. It clicks nothing.' },
+  { icon: '💾', title: 'Saved setups', text: 'Save a task, load it again in one click, or reset the whole form.' },
+  { icon: '🔒', title: 'Your data stays yours', text: 'Everything runs in your own browser and signed-in tab. Aurora never asks for your social passwords. Only the licence check contacts our server.' },
 ];
 
 /** The free 3-in-1 data extractor. Not part of the paid license; downloaded directly (no account needed). */
 export const EXTRACT = {
   name: 'Aurora Extract',
-  version: '0.4.0',
+  version: '0.5.11',
   zip: '/downloads/aurora-extract-latest.zip',
   /** The live Chrome Web Store listing. */
   store: 'https://chromewebstore.google.com/detail/aurora-extract-%E2%80%94-facebook/fdccaoajonfafbjjjoaobjohdgcflefb',
@@ -82,7 +116,7 @@ export const EXTRACT = {
 /** Aurora Reply — AI comment replies in the owner's own voice. */
 export const REPLY = {
   name: 'Aurora Reply',
-  version: '1.1.0',
+  version: '1.2.9',
   zip: '/downloads/aurora-reply-latest.zip',
   /** The live Chrome Web Store listing (NEXT_PUBLIC_CWS_REPLY can override it). */
   store: process.env.NEXT_PUBLIC_CWS_REPLY || 'https://chromewebstore.google.com/detail/aurora-reply-%E2%80%94-comment-re/aedgckbfhmkifkhmgpiilpjfcbmeeknd',
@@ -93,7 +127,7 @@ export const REPLY = {
     { n: '03', title: 'Use it, then send', text: 'The reply lands in that comment’s reply box. Edit it, and press Send yourself.' },
   ],
   features: [
-    { icon: '✍️', title: 'Write your posts too', text: 'New in 1.2: describe a post and get captions, hooks and hashtags in your voice. “Ideas from your comments” turns the questions your followers keep asking into posts. You copy it and post it yourself.' },
+    { icon: '✍️', title: 'Write your posts too', text: 'Describe a post and get captions, hooks and hashtags in your voice. “Ideas from your comments” turns the questions your followers keep asking into posts. You copy it and post it yourself.' },
     { icon: '🎙️', title: 'Sounds like you', text: 'Teach it your voice once with a few of your own replies, your tone and your business facts. It never invents prices or promises.' },
     { icon: '1️⃣', title: 'Choose 1, 2 or 3 options', text: 'Need just one reply? Ask for one and use fewer drafts. Want choice? Get three.' },
     { icon: '▶️', title: 'Reply to unanswered comments', text: 'Work through the comments nobody has answered, one at a time. You approve every reply.' },

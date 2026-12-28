@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Privacy policy' };
+import { pageMeta } from '@/lib/seo';
+export const metadata: Metadata = pageMeta({ title: 'Privacy policy', description: 'What Aurora Studios collects, what stays in your browser and who processes your data.', path: '/legal/privacy/' });
 export default function Page() {
   return (<main><article className="prose">
-    <h1>Privacy policy</h1><p className="muted">Last updated: October 2026. Template text — have it reviewed by a lawyer before launch.</p>
+    <h1>Privacy policy</h1><p className="muted">Last updated: December 2026.</p>
     <h2>What we collect</h2><p>Your email address and password (stored hashed by our authentication provider), your license key, device identifiers of browsers that use your license, and subscription status. Payments are handled by Stripe and PayPal; we never see or store full card numbers.</p>
-    <h2>What stays on your device</h2><p>Your tasks, targets, comments, history and settings stay in your browser’s local storage. The extensions do not send them to us and do not read or store your social-network passwords.</p>
+    <h2>What stays on your device</h2><p>Your tasks, targets, comments, history and settings stay in your browser’s local storage. So does what the studios read for their Reply helper, Customer finder, Unfollow helper and reports. The extensions do not send them to us and do not read or store your social-network passwords.</p>
     <h2>How we use it</h2><p>To run your account, verify your license, process payments, send essential service emails and prevent abuse. We do not sell your data.</p>
     <h2>Processors</h2><p>HostGator (website hosting and our database), Titan (email delivery for account and license emails), Stripe and PayPal (payments), and Anthropic (AI service used by Aurora Reply to write drafts). If you choose to publish a clip with OpenShorts, TikTok receives the video and caption you publish to your own account.</p>
     <h2>Website analytics</h2><p>Our website uses Google Analytics to count visits and see which pages are useful (pages viewed, country, device type and how people arrived). It uses cookies and sends this usage data to Google with your IP address shortened. It does not receive your account details or anything from our extensions. You can block it with your browser’s privacy settings or an ad blocker.</p>

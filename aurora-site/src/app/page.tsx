@@ -6,11 +6,20 @@ import { ProductCards } from '@/components/ProductCards';
 import { PlatformRow } from '@/components/PlatformIcon';
 import { StudioMock } from '@/components/StudioMock';
 import { COMMON_FEATURES } from '@/lib/products';
-import { TRIAL_DAYS } from '@/lib/pricing';
+import { PRICE_BUNDLE, PRICE_BUNDLE_LAUNCH, PRICE_SINGLE, TRIAL_DAYS, launchEnd, offerActive } from '@/lib/pricing';
+import { WhileOffer } from '@/components/WhileOffer';
 import { EXTRACT, REPLY } from '@/lib/products';
 import { ExtractIcon } from '@/components/ExtractIcon';
 import Image from 'next/image';
-import { SUPPORT } from '@/lib/support';
+
+const NEWS = [
+  { icon: '✅', title: 'Approve before going live', text: 'After a preview, untick what you do not want and change a comment. Only those lines are done.', where: 'All three studios' },
+  { icon: '💬', title: 'Reply helper', text: 'New comments on your own posts, with a suggested answer. You check it and send it yourself.', where: 'All three studios' },
+  { icon: '🚫', title: 'Never touch list', text: 'Friends, customers and competitors that every task leaves alone.', where: 'All three studios' },
+  { icon: '🔎', title: 'Customer finder', text: 'People in your own groups who ask for something you offer.', where: 'Facebook Studio' },
+  { icon: '↔️', title: 'Who does not follow back', text: 'Compares your followers and following lists. You decide who to unfollow.', where: 'Instagram Studio' },
+  { icon: '📈', title: 'Your best videos', text: 'Your videos by views, likes and likes per 100 views.', where: 'TikTok Studio' },
+];
 
 export default function Home() {
   return (
@@ -19,12 +28,12 @@ export default function Home() {
         <div>
           <span className="eyebrow"><span className="star">✳</span>Less busywork. More possibility.</span>
           <h1 style={{ fontSize: "clamp(38px,4.6vw,66px)", lineHeight: 1.05 }}>Browser extensions for <em>Facebook, Instagram &amp; TikTok</em> engagement</h1>
-          <p className="lead">A little more intention. A lot less repetition. Meet your new browser companions for Facebook, Instagram and TikTok — they like, comment, follow and more, at a human pace.</p>
+          <p className="lead">Like, comment and follow at a calm pace, answer your comments and see what works. Aurora shows you a list first. You approve it, and only then does it act.</p>
           <div className="cta">
             <Link className="btn primary lg" href="/signup">Start my {TRIAL_DAYS}-day free trial <span className="arrow">→</span></Link>
             <a className="demo" href="#how"><span className="play">↓</span>See how it works</a>
           </div>
-          <p className="fine">All three studios included. No card required for the trial.<br />Then $10/month — launch offer inside. Cancel any time.<br />Platforms restrict automated activity, so use sensible limits — read the <Link href="/legal/disclaimer" style={{ textDecoration: 'underline' }}>platform disclaimer</Link>.</p>
+          <p className="fine">All three studios included. No card required for the trial.<br />Then <WhileOffer endsAt={launchEnd().toISOString()} active={offerActive()} on={`$${PRICE_BUNDLE_LAUNCH}/month for all three, our launch price`} off={`$${PRICE_BUNDLE}/month for all three, or $${PRICE_SINGLE} for one`} />. Cancel any time.<br />Platforms restrict automated activity, so use sensible limits — read the <Link href="/legal/disclaimer" style={{ textDecoration: 'underline' }}>platform disclaimer</Link>.</p>
           <div className="platforms">
             <span className="cap">Three platforms<br />One familiar feel</span>
             <PlatformRow size="md" />
@@ -36,7 +45,7 @@ export default function Home() {
 
       <div className="principles"><div className="wrap">
         <span className="lead-in">Thoughtful tools.<br /><b>By design.</b></span>
-        <p><span>◉</span>Preview before you act</p><p><span>◷</span>Set your own pace</p><p><span>▤</span>Keep a local activity history</p><p><span>✦</span>Stay in control</p>
+        <p><span>◉</span>Preview before you act</p><p><span>✓</span>Approve every line</p><p><span>◷</span>A slow start by default</p><p><span>▤</span>History on your computer</p>
       </div></div>
 
       <section className="block"><div className="wrap">
@@ -45,7 +54,13 @@ export default function Home() {
           <p className="side">Different platforms. The same thoughtful approach. Choose your studio and make it your own.</p>
         </div>
         <ProductCards />
-        <p className="fineprint center">Works with the English versions of each platform in Chrome 110+. Keep your task tab open and start with a one-target preview.</p>
+        <p className="fineprint center">For Chrome, Edge and Brave on a computer. Use each site in English. Spanish is new: preview first and read the results. Sharing and posting to Facebook groups still need English.</p>
+      </div></section>
+
+      <section className="block" style={{ paddingTop: 0 }}><div className="wrap">
+        <span className="eyebrow">New in December 2026</span>
+        <h2>More than likes and follows.</h2>
+        <div className="features">{NEWS.map(f => <div className="feature" key={f.title}><div className="ic">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p><p className="where">{f.where}</p></div>)}</div>
       </div></section>
 
       <section className="block" id="free" style={{ paddingTop: 0 }}><div className="wrap">
@@ -88,14 +103,14 @@ export default function Home() {
         <div className="steps">
           <div className="step"><span className="n">01</span><div><h3>Meet your new companions</h3><p>Create your Aurora account — your {TRIAL_DAYS}-day trial starts right away, no card needed.</p></div></div>
           <div className="step"><span className="n">02</span><div><h3>Make yourself at home</h3><p>Download your studios, load them in Chrome and paste your license key. Choose a task, your targets and a pace that fits.</p></div></div>
-          <div className="step"><span className="n">03</span><div><h3>Preview. Then decide.</h3><p>See what your session will do. Start live actions only when you’re ready — with pause and skip within reach.</p></div></div>
+          <div className="step"><span className="n">03</span><div><h3>Preview. Then approve.</h3><p>Read the list of what Aurora would do. Untick lines, change a comment, and do the rest when you are ready.</p></div></div>
         </div>
       </div></section>
 
       <section className="block" style={{ paddingTop: 20 }}><div className="wrap">
         <span className="eyebrow">Why Aurora</span>
         <h2>Built to be careful,<br /><em>calm and clear.</em></h2>
-        <div className="features">{COMMON_FEATURES.map(f => <div className="feature" key={f.title}><div className="ic">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>
+        <div className="features">{COMMON_FEATURES.filter(f => !['You approve the list', 'Never touch list', 'Saved setups'].includes(f.title)).map(f => <div className="feature" key={f.title}><div className="ic">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>
       </div></section>
 
       <section className="block" id="pricing" style={{ paddingTop: 20 }}><div className="wrap" style={{ maxWidth: 1360, padding: 0 }}><PricingPlans /></div></section>
