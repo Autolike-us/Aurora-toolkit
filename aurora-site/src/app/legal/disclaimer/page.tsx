@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Platform disclaimer' };
+import { pageMeta } from '@/lib/seo';
+export const metadata: Metadata = pageMeta({ title: 'Platform disclaimer', description: 'Facebook, Instagram and TikTok restrict automated activity. Read this before you use Aurora.', path: '/legal/disclaimer/' });
 export default function Page() {
   return (<main><article className="prose">
     <h1>Platform disclaimer</h1><p className="muted">Last updated: October 2026.</p>

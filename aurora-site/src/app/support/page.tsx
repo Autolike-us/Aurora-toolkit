@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { SUPPORT } from '@/lib/support';
 
-export const metadata: Metadata = { title: 'Support & ideas', description: 'Report a bug, request a feature or share an idea for any Aurora extension or the website — on Telegram or by email.' };
+export const metadata: Metadata = pageMeta({ title: 'Support & ideas', description: 'Report a bug, request a feature or share an idea for any Aurora extension or the website — on Telegram or by email.', path: '/support/' });
 
 export default function Support() {
   return (
@@ -31,6 +32,9 @@ export default function Support() {
         <div className="step-card"><h3>2 · Say what you expected</h3><p className="muted" style={{ marginTop: 8 }}>One sentence: “I opened a group and chose Group members but only 3 came back.” A screenshot helps.</p></div>
         <div className="step-card"><h3>3 · Post it</h3><p className="muted" style={{ marginTop: 8 }}>Paste both in our Telegram channel, or email them. Platforms change their pages often — reports are how we keep up.</p></div>
       </div>
+
+      <h2 style={{ margin: '56px 0 14px', fontSize: 30 }}>A studio stopped or skipped something?</h2>
+      <p className="muted" style={{ maxWidth: 760 }}>Open its dashboard and press <b>Check Facebook</b>, <b>Check Instagram</b> or <b>Check TikTok</b> in the menu. It shows which parts of the site Aurora still recognizes, and it clicks nothing. If you see a captcha or a security check, solve it yourself and wait a day before you go on.</p>
 
       <h2 style={{ margin: '56px 0 14px', fontSize: 30 }}>Feature requests &amp; ideas</h2>
       <p className="muted" style={{ maxWidth: 760 }}>New data types, new actions, a platform you want covered, a better layout — post it in the channel. The most requested ideas go to the top of the list, and shipped ideas are announced there first.</p>

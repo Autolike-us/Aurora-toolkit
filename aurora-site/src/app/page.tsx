@@ -12,6 +12,12 @@ import { ExtractIcon } from '@/components/ExtractIcon';
 import Image from 'next/image';
 import { SUPPORT } from '@/lib/support';
 
+const NEWS = [
+  { icon: '🔎', title: 'Customer finder', text: 'People in your own groups who ask for something you offer. You answer them yourself.', where: 'Facebook Studio', slug: 'facebook' },
+  { icon: '↔️', title: 'Who does not follow back', text: 'Compares your followers and following lists. You decide who to unfollow.', where: 'Instagram Studio', slug: 'instagram' },
+  { icon: '📈', title: 'Your best videos', text: 'Your videos by views, likes and likes per 100 views.', where: 'TikTok Studio', slug: 'tiktok' },
+];
+
 export default function Home() {
   return (
     <main>
@@ -19,7 +25,7 @@ export default function Home() {
         <div>
           <span className="eyebrow"><span className="star">✳</span>Less busywork. More possibility.</span>
           <h1 style={{ fontSize: "clamp(38px,4.6vw,66px)", lineHeight: 1.05 }}>Browser extensions for <em>Facebook, Instagram &amp; TikTok</em> engagement</h1>
-          <p className="lead">A little more intention. A lot less repetition. Meet your new browser companions for Facebook, Instagram and TikTok — they like, comment and follow at a human pace, and help you answer the people who write to you.</p>
+          <p className="lead">Like, comment and follow at a calm pace, answer your comments and see what works. Aurora shows you a list first. You approve it, and only then does it act.</p>
           <div className="cta">
             <Link className="btn primary lg" href="/signup">Start my {TRIAL_DAYS}-day free trial <span className="arrow">→</span></Link>
             <a className="demo" href="#how"><span className="play">↓</span>See how it works</a>
@@ -46,6 +52,12 @@ export default function Home() {
         </div>
         <ProductCards />
         <p className="fineprint center">Works in Chrome, Edge and Brave on a computer, with the platform set to English. Spanish is new: preview first.</p>
+      </div></section>
+
+      <section className="block" style={{ paddingTop: 0 }}><div className="wrap">
+        <span className="eyebrow">New in December 2026</span>
+        <h2>More than likes and follows.</h2>
+        <div className="features">{NEWS.map(f => <div className="feature" key={f.title}><div className="ic">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p><p className="where"><Link href={`/products/${f.slug}`}>{f.where} →</Link></p></div>)}</div>
       </div></section>
 
       <section className="block" id="free" style={{ paddingTop: 0 }}><div className="wrap">

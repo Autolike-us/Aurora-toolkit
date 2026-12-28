@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Refunds & cancellation' };
+import { pageMeta } from '@/lib/seo';
+export const metadata: Metadata = pageMeta({ title: 'Refunds & cancellation', description: 'How to cancel an Aurora subscription, and when you can get a refund.', path: '/legal/refunds/' });
 export default function Page() {
   return (<main><article className="prose">
     <h1>Refunds & cancellation</h1><p className="muted">Last updated: October 2026.</p>

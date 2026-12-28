@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Terms of service' };
+import { pageMeta } from '@/lib/seo';
+export const metadata: Metadata = pageMeta({ title: 'Terms of service', description: 'The terms for using Aurora Studios extensions and this website.', path: '/legal/terms/' });
 export default function Page() {
   return (<main><article className="prose">
     <h1>Terms of service</h1><p className="muted">Last updated: December 2026.</p>

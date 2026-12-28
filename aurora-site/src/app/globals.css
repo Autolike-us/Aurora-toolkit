@@ -431,3 +431,14 @@ html[data-theme="dark"] .freebanner.orange{background:linear-gradient(120deg,rgb
 .sshots{display:grid;grid-template-columns:1fr 1fr 250px;gap:24px;align-items:start}
 @media(max-width:980px){.sshots{grid-template-columns:1fr}.sshots .pop{max-width:280px}}
 .tablescroll{position:relative}
+/* the approve list in the hero picture */
+.bcard .mt{font-size:13px}.bcard .mt div{align-items:flex-start;border:1px solid #ece6f7;background:#fcfbff;padding:9px 11px}.bcard .mt i{flex:none;width:17px;height:17px;margin-top:2px;border-radius:5px;border:1.5px solid #cfc3e8;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;color:#fff}.bcard .mt .on i{background:var(--brand);border:0}.bcard .mt .off span{color:#777085;text-decoration:line-through}
+.bcard .mc{display:block;margin-top:5px;padding:5px 9px;border-radius:8px;border:1px solid #e8e1f6;background:#fff;color:#4d465c;font-size:12.5px;-webkit-text-fill-color:currentColor}
+.mgo{margin:14px 0 8px;padding:11px;border-radius:12px;background:var(--brand);color:#fff;text-align:center;font-weight:750;font-size:14px}
+/* footer with a Help column, and a one-line offer bar on phones */
+footer .cols{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr}@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.announcement{flex-wrap:nowrap;white-space:nowrap;padding:7px 12px}.announcement b,.announcement .dot{display:none}}
+@media(max-width:380px){.nav .wrap{gap:8px}.nav .right{gap:8px}}
+.feature p.where{margin-top:12px;font-weight:700}.feature p.where a{color:var(--accent)}
+.bcard .mt .off span{-webkit-text-fill-color:currentColor}
+@media(min-width:981px){.note-float{bottom:-46px}}

@@ -8,7 +8,8 @@ import zlib from 'node:zlib';
 
 const out = 'dist/public_html';
 fs.rmSync('out', { recursive: true, force: true }); fs.rmSync('dist', { recursive: true, force: true });
-execSync('npx next build', { stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_PREVIEW: '', PREVIEW_BASE_PATH: '' } });
+// The live site counts visits with this Google Analytics ID (public in every page). Without it an upload would switch the statistics off.
+execSync('npx next build', { stdio: 'inherit', env: { NEXT_PUBLIC_GA_ID: 'G-G6LESST662', ...process.env, NEXT_PUBLIC_PREVIEW: '', PREVIEW_BASE_PATH: '' } });
 fs.cpSync('out', out, { recursive: true });
 fs.cpSync('hostgator/api', path.join(out, 'api'), { recursive: true });
 fs.copyFileSync('hostgator/public_html.htaccess', path.join(out, '.htaccess'));

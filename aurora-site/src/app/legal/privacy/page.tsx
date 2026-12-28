@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Privacy policy' };
+import { pageMeta } from '@/lib/seo';
+export const metadata: Metadata = pageMeta({ title: 'Privacy policy', description: 'What Aurora Studios collects, what stays in your browser and who processes your data.', path: '/legal/privacy/' });
 export default function Page() {
   return (<main><article className="prose">
     <h1>Privacy policy</h1><p className="muted">Last updated: December 2026.</p>
