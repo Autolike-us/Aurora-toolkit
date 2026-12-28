@@ -112,9 +112,12 @@ check('a trial key gets a token signed with the license key (ES256)', $claims !=
 if ($out = getenv('CROSS_OUT')) { $ec = openssl_pkey_get_details($key)['ec']; $b = static fn($x) => rtrim(strtr(base64_encode($x), '+/', '-_'), '='); file_put_contents($out, json_encode(['token' => $r['json']['token'], 'key' => $licenseKey, 'installId' => 'install-aaaa-1', 'jwk' => ['kty' => 'EC', 'crv' => 'P-256', 'x' => $b($ec['x']), 'y' => $b($ec['y'])]])); }
 check('the token lasts about 72 hours', $claims && abs($claims['exp'] - time() - 72 * 3600) < 120);
 check('the license endpoint allows the extensions to call it (CORS)', stripos($r['headers'], 'access-control-allow-origin: *') !== false);
-check('all three products work during the trial', verify($licenseKey, 'instagram', 'install-aaaa-1')['status'] === 200 && verify($licenseKey, 'tiktok', 'install-aaaa-1')['status'] === 200);
+check('all three products work during the trial', verify($licenseKey, 'instagram', 'install-iiii-1')['status'] === 200 && verify($licenseKey, 'tiktok', 'install-tttt-1')['status'] === 200);
 verify($licenseKey, 'facebook', 'install-bbbb-2'); verify($licenseKey, 'facebook', 'install-cccc-3');
-$r = verify($licenseKey, 'facebook', 'install-dddd-4'); check('a fourth browser is refused (3-browser limit)', $r['status'] === 403 && $r['json']['status'] === 'device_limit');
+$r = verify($licenseKey, 'facebook', 'install-dddd-4'); check('a fourth browser of one studio is refused (3-browser limit)', $r['status'] === 403 && $r['json']['status'] === 'device_limit' && str_contains($r['json']['message'], 'Facebook'));
+$n = 0; foreach (['instagram', 'tiktok'] as $p) foreach ([2, 3] as $i) $n += verify($licenseKey, $p, "install-$p-$i")['status'] === 200 ? 1 : 0;
+check('all three studios run on three computers: each studio has its own 3 places', $n === 4);
+check('and a fourth browser is refused for each of them', verify($licenseKey, 'instagram', 'install-instagram-4')['status'] === 403 && verify($licenseKey, 'tiktok', 'install-tiktok-4')['status'] === 403);
 check('a known browser keeps working at the limit', verify($licenseKey, 'facebook', 'install-aaaa-1')['status'] === 200);
 
 // ---- trial end ----

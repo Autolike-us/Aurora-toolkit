@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+/** Browsers per studio: every studio is its own extension with its own install id, so one computer with three studios has three rows. */
 const MAX_DEVICES = 3;
 
 /**
@@ -42,11 +43,14 @@ function route_license_verify(): void
     if (!$license) json_out(['ok' => false, 'status' => 'invalid', 'message' => 'License key not found. Check it on your Aurora account page.'], 404);
     $subs = q_all('SELECT * FROM subscriptions WHERE user_id = ?', [$license['user_id']]);
     $access = compute_access($license, $subs);
-    $devices = q_all('SELECT install_id FROM activations WHERE license_id = ?', [$license['id']]);
-    $known = false;
-    foreach ($devices as $d) if ($d['install_id'] === $iid) $known = true;
-    if (!$known && count($devices) >= MAX_DEVICES)
-        json_out(['ok' => false, 'status' => 'device_limit', 'message' => 'This license is already used on ' . MAX_DEVICES . ' browsers. Remove one in your account, or contact support.'], 403);
+    $devices = q_all('SELECT install_id, product FROM activations WHERE license_id = ?', [$license['id']]);
+    $known = false; $used = 0;
+    foreach ($devices as $d) {
+        if ($d['install_id'] === $iid) $known = true;
+        elseif ($d['product'] === $product) $used++;
+    }
+    if (!$known && $used >= MAX_DEVICES)
+        json_out(['ok' => false, 'status' => 'device_limit', 'message' => 'Aurora for ' . ucfirst($product) . ' is already used on ' . MAX_DEVICES . ' browsers with this license. Contact support to free one.'], 403);
     if ($known) q('UPDATE activations SET last_seen = ?, product = ? WHERE license_id = ? AND install_id = ?', [now(), $product, $license['id'], $iid]);
     else q('INSERT INTO activations (id, license_id, install_id, product, first_seen, last_seen) VALUES (?,?,?,?,?,?)', [uid(), $license['id'], $iid, $product, now(), now()]);
     if (!in_array($product, $access['products'], true))
