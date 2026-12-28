@@ -442,3 +442,13 @@ footer .cols{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr}@media(max-width:900px)
 .feature p.where{margin-top:12px;font-weight:700}.feature p.where a{color:var(--accent)}
 .bcard .mt .off span{-webkit-text-fill-color:currentColor}
 @media(min-width:981px){.note-float{bottom:-46px}}
+
+/* language switch and the "What's new" list */
+.langbtn{display:grid;place-items:center;min-width:40px;height:40px;padding:0 9px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:800;letter-spacing:.04em}.langbtn:hover{border-color:var(--accent)}
+@media(max-width:640px){.langbtn{min-width:36px;height:38px;padding:0 6px}}
+@media(max-width:400px){.nav .right{gap:6px}.nav .right .btn.sm{padding:0 10px;font-size:12.5px}.nav .brand{font-size:21px}}
+.newslist{margin-top:36px}.newslist article{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.newslist .when{display:flex;gap:12px;align-items:flex-start}.newslist .when b{display:block}.newslist .when time{font-size:13.5px;color:var(--muted)}
+.newslist h2{font-size:25px;margin:0}.newslist .ver{display:inline-block;margin:8px 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.newslist ul{margin:8px 0 16px;padding-left:20px;line-height:1.65}.newslist li{margin:6px 0}
+@media(max-width:760px){.newslist article{grid-template-columns:1fr;gap:16px}}

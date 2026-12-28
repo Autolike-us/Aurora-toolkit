@@ -120,6 +120,33 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     check('after January 15, 2027 no page promises the launch price any more', ['/', '/pricing/'].every(u => !/LAUNCH OFFER|launch offer|Launch window|locked while/.test(after[u].replace(/What happens to my launch price later\?.*?regular price applies\./g, ''))) && /\$20\/month for all three/.test(after['/pricing/']));
     check('changing the date causes no page errors', before.errs.length === 0 && after.errs.length === 0);
     for (const u of ['/products/facebook/', '/products/instagram/', '/products/tiktok/']) { await page.goto(site + u); await page.evaluate(async () => { for (const i of document.images) { i.scrollIntoView(); await i.decode().catch(() => {}); } }); check('all pictures load on ' + u, await page.evaluate(() => document.images.length >= 4 && [...document.images].every(i => i.naturalWidth > 0))); }
+    // What's new, and the Spanish site
+    const es = await (await browser.newContext()).newPage(); es.setDefaultTimeout(15000); es.on('pageerror', e => { throw e; });
+    await es.goto(site + '/whats-new/'); check('the What’s new page lists the releases with dates, newest first', await es.evaluate(() => { const d = [...document.querySelectorAll('.newslist time')].map(t => t.dateTime); return d.length > 5 && d.join() === [...d].sort().reverse().join(); }));
+    check('the menu, the footer and the home page lead to What’s new', (await es.locator('footer a[href="/whats-new/"]').count()) === 1 && (await es.goto(site + '/'), await es.locator('main a[href="/whats-new/"]').count()) === 1);
+    await es.goto(site + '/pricing/'); await es.click('.langbtn'); await es.waitForURL(site + '/es/pricing/'); await es.waitForFunction(() => document.documentElement.lang === 'es');
+    check('ES opens the same page in Spanish', /Empieza gratis/.test(await es.textContent('h1')));
+    await es.click('.langbtn'); await es.waitForURL(site + '/pricing/'); await es.waitForFunction(() => document.documentElement.lang === 'en');
+    check('EN goes back to the same page in English', /Start free/.test(await es.textContent('h1')));
+    const ESP = ['', 'pricing/', 'products/facebook/', 'products/instagram/', 'products/tiktok/', 'reply/', 'extract/', 'download/', 'support/', 'about/', 'whats-new/', 'signup/', 'login/'], wrong = [], english = /\b(the|and|your|you|with|from|this|month|trial|start free|sign in|see|get)\b/i, ENGLISH_ONLY = /^\/(legal\/|account\/|openshorts\/|downloads\/)/;
+    for (const p of ESP) {
+      const r = await es.goto(site + '/es/' + p); await es.waitForTimeout(150);
+      const d = await es.evaluate(() => { const o = [document.title], w = document.createTreeWalker(document.body, 4); while (w.nextNode()) if (!/SCRIPT|STYLE/.test(w.currentNode.parentElement.tagName)) o.push(w.currentNode.textContent.trim()); return { text: o, lang: document.documentElement.lang, h1: document.querySelectorAll('h1').length, alt: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + ' ' + new URL(l.href).pathname), canon: new URL(document.querySelector('link[rel=canonical]').href).pathname, links: [...document.querySelectorAll('a[href^="/"]:not(.langbtn)')].map(a => a.getAttribute('href')) }; });
+      if (r.status() !== 200 || d.lang !== 'es' || d.h1 !== 1 || d.canon !== '/es/' + p || !d.alt.includes('en /' + p) || !d.alt.includes('es /es/' + p)) wrong.push(p + ' ' + JSON.stringify({ ...d, text: 0, links: 0 }));
+      // names of buttons inside the extensions stay in English: they are quoted, in bold, or in brackets
+      for (const t of d.text) if (english.test(t.replace(/“[^”]*”|\([^)]*\)/g, ''))) wrong.push(p + ' english: ' + t);
+      for (const l of d.links) if (!l.startsWith('/es/') && !ENGLISH_ONLY.test(l)) wrong.push(p + ' leaves Spanish: ' + l);
+    }
+    if (wrong.length) console.log(wrong.join('\n'));
+    check('all 13 Spanish pages load, are marked as Spanish, point to their English twin, have no English text left and keep links in Spanish', wrong.length === 0);
+    await es.goto(site + '/es/login/'); await es.fill('#email', 'e2e@example.com'); await es.fill('#password', 'wrong password'); await es.click('button.primary'); await es.waitForSelector('.msg.err');
+    check('a wrong password is explained in Spanish', /no es correcto/.test(await es.textContent('.msg.err')));
+    const esAt = async iso => { const c = await browser.newContext(); await c.clock.setFixedTime(new Date(iso)); const p = await c.newPage(); let o = ''; for (const u of ['/es/', '/es/pricing/']) { await p.goto(site + u); await p.waitForTimeout(400); o += await p.evaluate(() => document.body.innerText); } await c.close(); return o; };
+    const esOn = await esAt('2027-01-10T12:00:00Z'), esOff = await esAt('2027-02-10T12:00:00Z');
+    check('the Spanish pages also stop promising the launch price after January 15, 2027', /OFERTA DE LANZAMIENTO/.test(esOn) && /15 de enero de 2027/.test(esOn) && !/oferta de lanzamiento|15 de enero/i.test(esOff) && /\$20 al mes/.test(esOff));
+    const small = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage(), wide = [];
+    for (const p of ESP) { await small.goto(site + '/es/' + p); await small.waitForTimeout(100); const o = await small.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) wide.push(p + ' ' + o); }
+    check('no Spanish page scrolls sideways on a small phone ' + wide.join(), wide.length === 0);
     console.log('\n' + passed + ' e2e checks passed');
   } finally { await browser.close(); srv.kill(); }
 })().catch(e => { console.error(e); srv.kill(); process.exit(1); });

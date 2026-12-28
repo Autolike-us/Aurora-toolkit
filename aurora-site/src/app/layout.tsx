@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'Aurora: Facebook, Instagram & TikTok Engagement Tools', description: 'Extensions for steady, previewed engagement, plus Aurora Reply and a free data extractor.', images: ['/og-v2.png'] },
 };
 
-/** Applies a saved dark choice before first paint so the page never flashes light. */
-const THEME_BOOT = "try{if(localStorage.getItem('aurora-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}";
+/** Spanish pages say so (the upload build also writes it into their files). Applies a saved dark choice before first paint so the page never flashes light. */
+const THEME_BOOT = "try{if(localStorage.getItem('aurora-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}if(location.pathname.indexOf('/es/')===0)document.documentElement.lang='es'";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

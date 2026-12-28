@@ -10,6 +10,7 @@ import { ReplyPlans } from '@/components/ReplyPlans';
 export const metadata: Metadata = {
   title: 'Aurora Reply — comment replies in your voice',
   description: 'Aurora Reply drafts replies to your Facebook, Instagram and TikTok comments in your own voice. Choose 1, 2 or 3 options, edit, and press Send yourself. Start free.',
+  alternates: { canonical: '/reply/', languages: { en: '/reply/', es: '/es/reply/', 'x-default': '/reply/' } },
   openGraph: { title: 'Aurora Reply — answer your comments in your own voice', description: 'AI reply drafts for Facebook, Instagram and TikTok comments. You stay in control: it never sends anything.', images: [{ url: '/reply-panel.png' }] },
 };
 

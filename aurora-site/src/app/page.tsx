@@ -58,6 +58,7 @@ export default function Home() {
         <span className="eyebrow">New in December 2026</span>
         <h2>More than likes and follows.</h2>
         <div className="features">{NEWS.map(f => <div className="feature" key={f.title}><div className="ic">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p><p className="where"><Link href={`/products/${f.slug}`}>{f.where} →</Link></p></div>)}</div>
+        <p style={{ marginTop: 24 }}><Link className="linkarrow" href="/whats-new">See everything new →</Link></p>
       </div></section>
 
       <section className="block" id="free" style={{ paddingTop: 0 }}><div className="wrap">
