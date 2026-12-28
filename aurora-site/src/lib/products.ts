@@ -31,7 +31,7 @@ export const PRODUCTS: Product[] = [
     actions: [
       { title: 'React and comment', text: 'All 7 reactions and your own comments, on pages, profiles, groups, hashtags or your home feed.' },
       { title: 'Follow, unfollow, friend, join', text: 'Work through your own list of pages, people and groups.' },
-      { title: 'Post to your groups', text: 'Write one post and choose the groups. Use the same text, or a different one for each group.' },
+      { title: 'Post to your groups', text: 'Write one post and choose the groups. Use the same text, or a different one for each group. Aurora can read each group’s rules first.' },
       { title: 'Share reels and posts', text: 'Share what you already published to your feed or to your groups.' },
     ],
     extras: [
@@ -97,6 +97,9 @@ export const COMMON_FEATURES = [
   { icon: '📈', title: 'Best posts report', text: 'Your own posts ranked by what people did with them, with a spreadsheet to download.' },
   { icon: '🧾', title: 'What Aurora really did', text: 'Every real action with its date, person and result, ready to download.' },
   { icon: '🔒', title: 'Your data stays yours', text: 'Tasks, lists and history stay in your browser. Aurora never asks for your social passwords.' },
+  { icon: '✏️', title: 'A different comment each time', text: 'Write several comments. The preview shows which one goes where.' },
+  { icon: '💾', title: 'Saved setups', text: 'Save a task you like and load it again in one click.' },
+  { icon: '🩺', title: 'Check the site', text: 'One button shows which parts of Facebook, Instagram or TikTok Aurora still recognizes. It presses nothing.' },
 ];
 
 /** The free 3-in-1 data extractor. Not part of the paid license; downloaded directly (no account needed). */

@@ -9,7 +9,7 @@ const W: Record<ProductId, Words> = {
     actions: [
       { title: 'Reacciona y comenta', text: 'Las 7 reacciones y tus propios comentarios, en páginas, perfiles, grupos, hashtags o tu inicio.' },
       { title: 'Seguir, dejar de seguir, agregar, unirse', text: 'Recorre tu propia lista de páginas, personas y grupos.' },
-      { title: 'Publica en tus grupos', text: 'Escribe una publicación y elige los grupos. Usa el mismo texto, o uno distinto para cada grupo.' },
+      { title: 'Publica en tus grupos', text: 'Escribe una publicación y elige los grupos. Usa el mismo texto, o uno distinto para cada grupo. Aurora puede leer antes las reglas de cada uno.' },
       { title: 'Comparte reels y publicaciones', text: 'Comparte lo que ya publicaste en tu perfil o en tus grupos.' },
     ],
     extras: [
@@ -70,6 +70,9 @@ export const COMMON_FEATURES_ES = [
   { icon: '📈', title: 'Tus mejores publicaciones', text: 'Tus publicaciones ordenadas por lo que hizo la gente con ellas, con una hoja de cálculo para descargar.' },
   { icon: '🧾', title: 'Lo que Aurora hizo de verdad', text: 'Cada acción real con su fecha, persona y resultado, lista para descargar.' },
   { icon: '🔒', title: 'Tus datos son tuyos', text: 'Tareas, listas e historial se quedan en tu navegador. Aurora nunca pide las contraseñas de tus redes.' },
+  { icon: '✏️', title: 'Un comentario distinto cada vez', text: 'Escribe varios comentarios. La vista previa muestra cuál va en cada lugar.' },
+  { icon: '💾', title: 'Tareas guardadas', text: 'Guarda una tarea que te guste y cárgala de nuevo con un clic.' },
+  { icon: '🩺', title: 'Revisa el sitio', text: 'Un botón muestra qué partes de Facebook, Instagram o TikTok Aurora todavía reconoce. No presiona nada.' },
 ];
 
 export const EXTRACT_ES = {
