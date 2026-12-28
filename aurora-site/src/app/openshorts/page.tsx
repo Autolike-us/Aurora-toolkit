@@ -36,7 +36,7 @@ export default function OpenShorts() {
     </ul>
 
     <h2 style={{ marginTop: 34 }}>Open source</h2>
-    <p>OpenShorts is an open-source project released under the MIT licence. Aurora Studios is not affiliated with TikTok, and TikTok does not endorse this tool.</p>
+    <p>OpenShorts is an open-source project released under the MIT license. Aurora Studios is not affiliated with TikTok, and TikTok does not endorse this tool.</p>
 
     <h2 style={{ marginTop: 34 }}>Contact and policies</h2>
     <p>Questions or requests (including removing your data): <a href={`mailto:${SUPPORT.email}`} style={{ textDecoration: 'underline' }}>{SUPPORT.email}</a>.</p>

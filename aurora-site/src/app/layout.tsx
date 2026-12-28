@@ -7,7 +7,7 @@ import { Analytics } from '@/components/Analytics';
 
 export const metadata: Metadata = {
   title: { default: 'Aurora: Facebook, Instagram & TikTok Engagement Tools', template: '%s · Aurora Studios' },
-  description: 'Browser extensions that help you like, comment and follow on Facebook, Instagram and TikTok at a steady pace. Preview first. 3-day free trial.',
+  description: 'Browser extensions that like, comment and follow on Facebook, Instagram and TikTok at a steady pace, and help you answer your comments. Preview first. 3-day free trial.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://getaurorastudios.com'),
   alternates: { canonical: './' },
   openGraph: {

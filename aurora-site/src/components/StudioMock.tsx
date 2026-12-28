@@ -14,9 +14,9 @@ export function StudioMock() {
           <div className="mlive">
             <div className="mrow"><span>Live session</span><span className="chip">⚡ LIVE</span></div>
             <div className="prog"><i style={{ width: '40%' }} /></div>
-            <div className="mline">▶ Target 2 of 5 · @dabijou · post 2/3 · next post in 24s</div>
-            <div className="msub">@dabijou: post 1 done ✓ · 1/3 on this profile</div>
-            <div className="mt"><div>✓ <span>@ann · 3 done</span></div><div className="cur">▶ <span>@dabijou</span></div><div>○ <span>@cafe.lovers</span></div></div>
+            <div className="mline">▶ Target 2 of 5 · @corner.coffee · post 2/3 · next post in 24s</div>
+            <div className="msub">@corner.coffee: post 1 done ✓ · 1/3 on this profile</div>
+            <div className="mt"><div>✓ <span>@oak.books · 3 done</span></div><div className="cur">▶ <span>@corner.coffee</span></div><div>○ <span>@green.leaf</span></div></div>
           </div>
         </div>
       </div>

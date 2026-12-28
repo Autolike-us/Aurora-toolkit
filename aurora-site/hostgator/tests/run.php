@@ -21,6 +21,7 @@ $key = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPE
 openssl_pkey_export($key, $privPem);
 $pubPem = openssl_pkey_get_details($key)['key'];
 file_put_contents("$tmp/config.php", '<?php return ' . var_export([
+    'playbook_special_ends' => gmdate('Y-m-d\TH:i:s\Z', time() + 86400), // the special must be running in the first tests, whatever today's date is
     'site_url' => "http://127.0.0.1:$port", 'launch_date' => gmdate('Y-m-d', time() - 86400), 'db_dsn' => "sqlite:$tmp/db.sqlite",
     'mail_driver' => 'file', 'mail_log' => "$tmp/mail.log", 'license_private_key' => $privPem, 'releases_dir' => "$tmp/releases",
     'stripe_webhook_secret' => 'whsec_test', 'admin_emails' => ['A@Example.com'],

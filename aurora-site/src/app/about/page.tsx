@@ -18,7 +18,7 @@ export default function About() {
     <ul style={{ lineHeight: 1.7, paddingLeft: 20 }}>
       <li><Link href="/reply" style={{ textDecoration: 'underline' }}><b>Aurora Reply</b></Link> — drafts replies to your comments in your own voice. You read, edit and press Send yourself.</li>
       <li><Link href="/extract" style={{ textDecoration: 'underline' }}><b>Aurora Extract</b></Link> — a free extension that collects public data you can already see and exports it to a spreadsheet, with a free profile health check.</li>
-      <li><Link href="/pricing" style={{ textDecoration: 'underline' }}><b>The Aurora studios</b></Link> for Facebook, Instagram and TikTok — extensions that like, comment and follow at a steady pace, with a preview before anything is sent.</li>
+      <li><Link href="/pricing" style={{ textDecoration: 'underline' }}><b>The Aurora studios</b></Link> for Facebook, Instagram and TikTok — extensions that like, comment and follow at a steady pace, with a preview before anything is sent, and help you answer comments on your own posts.</li>
     </ul>
 
     <h2 style={{ marginTop: 36 }}>How we work</h2>

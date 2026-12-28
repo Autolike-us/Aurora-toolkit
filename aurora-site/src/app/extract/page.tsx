@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 const FAQ_X = [
   { q: 'Is Aurora Extract really free?', a: 'Yes. No account, no card, no trial timer, no limits on how many times you use it. It is our free companion to the paid Aurora studios.' },
+  { q: 'Why does a small window open?', a: 'Each run happens in a small Aurora window of its own, so your tab is left alone. Keep that window visible while it works: Chrome pauses a covered or minimized window, and the site then stops loading more.' },
   { q: 'Does it send my data anywhere?', a: 'No. There is no server. Everything you collect is stored in your own browser and exported by you. We never see your account, your cookies or your results.' },
   { q: 'What data can it collect?', a: 'Only what your own logged-in account can already see: public profiles and pages, groups you belong to, Marketplace listings, posts, comments and the follower, following and friends lists that the platform shows you. Public business emails and phone numbers are collected only when they are shown publicly (bio, About section, listing text, business contact buttons).' },
   { q: 'What is the Health check?', a: 'Aurora Audit is built into Aurora Extract. Open a profile or page, choose Health check, and it reads the bio, link and contact details plus the latest 10, 20 or 30 posts. You get a 0–100 score with a grade, a breakdown of five areas and a short list of the fixes that would raise your score most. You can copy the summary or export it to CSV, Excel or JSON.' },
@@ -28,13 +29,13 @@ const APP_LD = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
 
 export default function ExtractPage() {
   return (
-    <main>
+    <main className="xpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_LD) }} />
       <section className="xhero"><div className="wrap">
         <div className="xtitle"><ExtractIcon size={72} /><span className="freetag big">Free</span></div>
-        <span className="eyebrow">New · Free for everyone</span>
+        <span className="eyebrow">Free for everyone</span>
         <h1>Aurora <em>Extract</em></h1>
-        <p className="lead">{EXTRACT.tagline} One extension, three platforms — pick one, open a page, press start. <a href="#health" style={{ textDecoration: 'underline' }}>New: a free profile health check.</a></p>
+        <p className="lead">{EXTRACT.tagline} One extension, three platforms — pick one, open a page, press start. <a href="#health" style={{ textDecoration: 'underline' }}>Includes a free profile health check.</a></p>
         <div className="cta">
           <a className="btn primary lg" href={EXTRACT.store} target="_blank" rel="noopener noreferrer">Add to Chrome — it’s free <span className="arrow">↗</span></a>
           <a className="btn lg" href={EXTRACT.zip} download>Download zip · v{EXTRACT.version} <span className="arrow">↓</span></a>
@@ -61,7 +62,7 @@ export default function ExtractPage() {
 
       <section className="block" id="health" style={{ paddingTop: 10 }}><div className="wrap">
         <div className="section-head">
-          <div><span className="eyebrow"><span className="freetag">New</span> Built in · free</span><h2>How healthy is your<br /><em>profile or page?</em></h2></div>
+          <div><span className="eyebrow">Built in · free</span><h2>How healthy is your<br /><em>profile or page?</em></h2></div>
           <p className="side">{EXTRACT.audit.tagline} Open a profile, choose <b>Health check</b>, and get your score in about a minute.</p>
         </div>
         <div className="auditx">

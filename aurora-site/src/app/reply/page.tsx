@@ -29,11 +29,11 @@ const APP_LD = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
 
 export default function ReplyPage() {
   return (
-    <main>
+    <main className="rpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_LD) }} />
       <section className="rhero"><div className="wrap rgrid">
         <div>
-          <div className="rtitle"><Image src="/reply-icon.png" alt="Aurora Reply icon" width={72} height={72} className="ricon" /><span className="rtag">New</span></div>
+          <div className="rtitle"><Image src="/reply-icon.png" alt="Aurora Reply icon" width={72} height={72} className="ricon" /></div>
           <span className="eyebrow">AI comment replies · 3-day free trial</span>
           <h1>Aurora <em>Reply</em></h1>
           <p className="lead">{REPLY.tagline}</p>

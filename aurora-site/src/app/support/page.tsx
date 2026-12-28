@@ -8,7 +8,7 @@ export default function Support() {
     <main><section className="block"><div className="wrap">
       <span className="eyebrow">Support &amp; ideas</span>
       <h1 style={{ fontSize: 'clamp(34px,5vw,52px)', margin: '8px 0 12px' }}>Tell us what’s <em>not working</em> — or what you’d love next.</h1>
-      <p className="lead">One place for all three Aurora studios, the free Aurora Extract and this website: report bugs, request features and share ideas with us and with other users.</p>
+      <p className="lead">One place for the Aurora studios, Aurora Reply, Aurora Extract and this website: report bugs, request features and share ideas with us and with other users.</p>
 
       <div className="supportgrid">
         <article className="tgcard">
