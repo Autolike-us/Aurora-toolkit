@@ -40,13 +40,18 @@ $('.themebtn').addEventListener('click', () => {
 // contact: the site stores nothing, it only prepares the message
 const wa = String(C.whatsapp || '').replace(/\D/g, '');
 $$('[data-mail]').forEach(a => { a.href = 'mailto:' + C.email; a.textContent = C.email; });
-if (wa) { $$('[data-wa]').forEach(a => { a.hidden = false; a.href = 'https://wa.me/' + wa; }); $('#send').textContent = 'Continuar en WhatsApp'; $('#how').textContent = 'Se abre WhatsApp con tu mensaje listo para enviar. Este sitio no guarda tus datos.'; }
+if (wa) {
+  $$('[data-wa]').forEach(a => { a.hidden = false; a.href = 'https://wa.me/' + wa; });
+  $('#send-wa').hidden = false;
+} else $('#how').textContent = 'Se abre tu correo con el mensaje listo para enviar. Este sitio no guarda tus datos.';
 $('#f').addEventListener('submit', e => {
   e.preventDefault();
   const v = id => $('#' + id).value.trim();
   const text = ['Hola, me interesa una página web.', '', 'Nombre: ' + v('nom'), 'Negocio: ' + v('neg'), ...(v('url') ? ['Página actual: ' + v('url')] : []), 'Plan: ' + v('plan'), 'Tamaño: ' + v('tam'), ...(v('msg') ? ['', v('msg')] : [])].join('\n');
-  const link = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text) : 'mailto:' + C.email + '?subject=' + encodeURIComponent('Página web para ' + v('neg')) + '&body=' + encodeURIComponent(text);
-  $('#ok').textContent = wa ? 'Abrimos WhatsApp. Solo falta que presiones enviar.' : 'Abrimos tu correo. Si no se abrió, escríbenos a ' + C.email + '.';
-  if (wa) window.open(link, '_blank', 'noopener'); else location.href = link;
+  // the first visible button is used when someone presses Enter
+  const byWa = wa && (!e.submitter || e.submitter.value === 'wa');
+  const link = byWa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text) : 'mailto:' + C.email + '?subject=' + encodeURIComponent('Página web para ' + v('neg')) + '&body=' + encodeURIComponent(text);
+  $('#ok').textContent = byWa ? 'Abrimos WhatsApp. Solo falta que presiones enviar.' : 'Abrimos tu correo. Si no se abrió, escríbenos a ' + C.email + '.';
+  if (byWa) window.open(link, '_blank', 'noopener'); else location.href = link;
 });
 }

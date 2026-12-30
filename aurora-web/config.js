@@ -1,7 +1,7 @@
 // Aurora Web settings. Change them here only; the page reads them when it opens.
 window.AURORA_WEB = {
-  // WhatsApp with country code, digits only, for example "5214421234567". Empty: the page uses email.
-  whatsapp: "",
+  // WhatsApp with country code, digits only, for example "5214421234567". Empty: the page offers only email.
+  whatsapp: "16892972116",
   email: "support@getaurorastudios.com",
   iva: 0.16,
   // Pesos BEFORE IVA. The page adds IVA and shows the total, as Mexican consumer law asks.

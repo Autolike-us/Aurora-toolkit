@@ -255,3 +255,4 @@ footer .cols{grid-template-columns:1.6fr 1fr 1fr}
 .priceband h2 em{background:linear-gradient(100deg,#c9b8ff,#ff9ccf);-webkit-background-clip:text;background-clip:text}
 .new{background:linear-gradient(135deg,#3a221a,#8a4326)}
 @media(max-width:560px){.new svg{inset:auto 0 0 auto;width:74%;height:74%}.new strong{margin-top:22px;font-size:27px}.new .tx{padding:18px 20px}}
+.sends{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
