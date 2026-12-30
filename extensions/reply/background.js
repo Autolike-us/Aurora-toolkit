@@ -21,6 +21,9 @@ async function api(path, body, ms = 45000) {
     const r = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, key, installId }), signal: ctl.signal });
     let j = {}; try { j = await r.json(); } catch (_) {}
     if (j && j.usage) await set({ usage: j.usage, usageAt: Date.now() });
+    // a refused key must not keep showing the old (trial) numbers as if it still worked
+    if (['invalid', 'expired', 'wrong_plan'].includes(j && j.status)) await set({ usage: null, keyBad: { status: j.status, message: j.message || '', key: key.slice(-4), at: Date.now() } });
+    else if (r.ok && j.ok) await set({ keyBad: null });
     if (r.ok && j.ok) return j;
     return { ok: false, status: j.status || 'error', message: j.message || j.error || 'Something went wrong. Please try again.', usage: j.usage, upgrade: j.upgrade || null };
   } catch (e) {
@@ -81,13 +84,15 @@ chrome.runtime.onMessage.addListener((msg, _sender, send) => {
     else if (msg.type === 'openOptions') { chrome.runtime.openOptionsPage(); send({ ok: true }); }
     else if (msg.type === 'profiles') send({ ok: true, ...(await AuroraProfiles.list()) });
     else if (msg.type === 'setProfile') { await AuroraProfiles.switchTo(msg.id); send({ ok: true, ...(await AuroraProfiles.list()) }); }
-    else if (msg.type === 'getState') send({ ok: true, profiles: await AuroraProfiles.list(), hasKey: !!(await get('licenseKey', '')).trim(), voiceReady: !!(((await get('voice', {})).samples || []).length || ((await get('voice', {})).about || '').trim()), usage: await get('usage', null), voice: await get('voice', {}), ui: await get('ui', {}) });
+    else if (msg.type === 'getState') send({ ok: true, profiles: await AuroraProfiles.list(), hasKey: !!(await get('licenseKey', '')).trim(), voiceReady: !!(((await get('voice', {})).samples || []).length || ((await get('voice', {})).about || '').trim()), usage: await get('usage', null), keyBad: await get('keyBad', null), voice: await get('voice', {}), ui: await get('ui', {}) });
     else if (msg.type === 'setUi') { // the choices made in the panel (how many replies, which style) stay until the person changes them
       const ui = await get('ui', {});
       if ([1, 2, 3].includes(+msg.count)) ui.count = +msg.count;
       if (typeof msg.tone === 'string' && /^[a-z]{0,20}$/.test(msg.tone)) ui.tone = msg.tone;
       if (typeof msg.postTone === 'string' && /^[a-z]{0,20}$/.test(msg.postTone)) ui.postTone = msg.postTone;
       if ('hidden' in msg) ui.hidden = !!msg.hidden;
+      if (msg.introDone) ui.introDone = true;
+      if (msg.tiktokNote) ui.tiktokNote = true;
       if ('pos' in msg) { const q = msg.pos; if (q && (q.h === 'left' || q.h === 'right') && (q.v === 'top' || q.v === 'bottom') && isFinite(q.dx) && isFinite(q.dy)) ui.pos = { h: q.h, v: q.v, dx: Math.round(+q.dx), dy: Math.round(+q.dy) }; else delete ui.pos; }
       await set({ ui }); send({ ok: true, ui });
     }

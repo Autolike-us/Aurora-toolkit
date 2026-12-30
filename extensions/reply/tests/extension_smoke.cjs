@@ -38,7 +38,7 @@ const ok = (m) => console.log('PASS ' + m); const need = (c, m) => { if (!c) { c
 
   const page = await ctx.newPage(); await page.goto('https://www.instagram.com/p/ABC/'); await page.waitForSelector('button.pill', { timeout: 8000 });
   need(/2/.test(await page.textContent('button.pill')), 'the launcher shows up on the page with the comment count');
-  await page.click('button.pill'); await page.locator('[data-draft="1"]').click(); await page.waitForSelector('textarea.dt', { timeout: 8000 });
+  await page.click('button.pill'); await page.locator('[data-draft="1"]').click(); await page.waitForSelector('#write1', { timeout: 8000 }); need(!!(await page.$('#prenote')), 'first time: the panel shows the count and style before anything is written (no draft spent yet)'); await page.click('#write1'); await page.waitForSelector('textarea.dt', { timeout: 8000 });
   const draftCall = calls.filter((c) => /\/reply\/draft/.test(c.url)).pop();
   need(draftCall && draftCall.body.key === 'AUR-GOOD-GOOD-GOOD' && draftCall.body.comment.text.includes('whole loaf') && draftCall.body.comment.author === 'tom_b' && draftCall.body.platform === 'instagram' && draftCall.body.voice.samples.length === 2 && draftCall.body.voice.about.includes('Loaf £4') && draftCall.body.installId === stored.installId, 'the draft request carries exactly the comment, the post, the voice and the key');
   need(!JSON.stringify(draftCall.body).match(/cookie|password|token/i), 'the request contains no cookies, passwords or tokens');

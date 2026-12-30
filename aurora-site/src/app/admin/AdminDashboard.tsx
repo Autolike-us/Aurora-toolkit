@@ -83,7 +83,7 @@ export function AdminDashboard() {
         <Tile label="Active" value={ov.subs.active} sub={`${ov.subs.new30} new in 30 days`} /><Tile label="Cancelled / ended" value={ov.subs.canceled} /><Tile label="Needs a look" value={ov.subs.problem} sub="payment problems or odd status" />
       </div>
       <p className="muted" style={{ marginTop: 10 }}>By plan: {Object.keys(ov.subs.byPlan).length ? Object.entries(ov.subs.byPlan).map(([k, v]) => `${PLAN[k] || k} ${v}`).join(' · ') : 'none yet'}{Object.keys(ov.subs.byProvider).length ? ' — paid with ' + Object.entries(ov.subs.byProvider).map(([k, v]) => `${k} ${v}`).join(' · ') : ''}</p>
-      <h2 style={{ marginTop: 26 }}>Installs with a licence</h2>
+      <h2 style={{ marginTop: 26 }}>Installs with a license</h2>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>{Object.keys(ov.installs).length ? Object.entries(ov.installs).map(([k, v]: any) => <Tile key={k} label={k[0].toUpperCase() + k.slice(1)} value={v.total} sub={`${v.active7} active this week`} />) : <p className="muted">None yet.</p>}</div>
       <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', marginTop: 26 }}>
         <div style={{ flex: '1 1 340px' }}><h2>Latest sign-ups</h2>{ov.recentUsers.map((u: any) => <p key={u.id} style={{ margin: '6px 0' }}><button type="button" onClick={() => { setTab('users'); open(u.id); }} style={{ background: 'none', border: 0, padding: 0, color: '#7c3aed', fontWeight: 700, cursor: 'pointer', font: 'inherit' }}>{u.email}</button> <span className="muted" style={{ fontSize: 13 }}>· {when(u.at)}{u.verified ? '' : ' · not verified'}</span></p>)}</div>
@@ -108,7 +108,7 @@ export function AdminDashboard() {
       <h2 style={{ marginTop: 16 }}>{detail.user.email}</h2>
       <p className="muted">Joined {when(detail.user.createdAt)} · {detail.user.verified ? 'email confirmed' : 'email NOT confirmed'} · id {detail.user.id}</p>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 8 }}>
-        <Tile label="Licence key" value={detail.license?.key || '—'} sub={detail.license ? `Studios trial ${day(detail.license.trialStartedAt)} → ${day(detail.license.trialEndsAt)}` : 'no licence yet'} />
+        <Tile label="License key" value={detail.license?.key || '—'} sub={detail.license ? `Studios trial ${day(detail.license.trialStartedAt)} → ${day(detail.license.trialEndsAt)}` : 'no license yet'} />
         <Tile label="Reply plan" value={detail.reply.plan || '—'} sub={detail.reply.limit != null ? `${detail.reply.usedThisMonth} of ${detail.reply.limit} used this month` : `${detail.reply.usedThisMonth} used this month`} />
         <Tile label="Reply packs left" value={detail.reply.packsLeft} sub={detail.reply.trialStartedAt ? `Reply trial started ${day(detail.reply.trialStartedAt)}` : 'Reply trial not started'} />
       </div>

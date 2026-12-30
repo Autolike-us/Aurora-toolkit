@@ -23,7 +23,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
         else cb({ ok: true }); }, 20); } },
     };
   };
-  const page = async (file, html = true) => { await pg.route('**/*', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: read(file).replace(/<link rel="stylesheet" href="ui.css">/, '<style>' + read('ui.css') + '</style>').replace(/<script src="[^"]*"><\/script>/g, '').replace(/<img src="icons\/[^"]*"[^>]*>/g, '') })); await pg.goto('https://x.test/' + file); await pg.evaluate(stub); if (file === 'options.html') await pg.addScriptTag({ content: read('profiles.js') }); await pg.addScriptTag({ content: read(file.replace('.html', '.js')) }); await pg.waitForTimeout(200); };
+  const page = async (file, html = true) => { await pg.route('**/*', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: read(file).replace(/<link rel="stylesheet" href="ui.css">/, '<style>' + read('ui.css') + '</style>').replace(/<script src="[^"]*"><\/script>/g, '').replace(/<img src="icons\/[^"]*"[^>]*>/g, '') })); await pg.goto('https://x.test/' + file); await pg.evaluate(stub); if (file === 'options.html') { await pg.addScriptTag({ content: read('profiles.js') }); await pg.addScriptTag({ content: read('write.js') }); } await pg.addScriptTag({ content: read(file.replace('.html', '.js')) }); await pg.waitForTimeout(200); };
   await page('options.html');
   const nav = async (v) => { await pg.click(`.nav[data-view=${v}]`); await pg.waitForTimeout(60); };
   await nav('settings');

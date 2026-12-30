@@ -5,6 +5,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { PRODUCTS, type ProductId } from '@/lib/products';
 import { api, downloadRelease, getToken, setToken } from '@/lib/client';
 import { track, trackOnce, itemOf } from '@/lib/track';
+import { Offer } from './Offer';
 import { CheckoutButtons } from './CheckoutButtons';
 import { ReplyBuy } from './ReplyBuy';
 import { PlatformIcon } from './PlatformIcon';
@@ -85,7 +86,7 @@ function View() {
             {a.status === 'active' && a.renewsAt && <p className="note">Current period ends {new Date(a.renewsAt).toLocaleDateString()}.</p>}
             <h3 style={{ marginTop: 22, fontSize: 16 }}>Your license key</h3>
             <div className="key"><span>{me.licenseKey}</span><button className="btn sm" onClick={() => { navigator.clipboard?.writeText(me.licenseKey); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>{copied ? 'Copied ✓' : 'Copy'}</button></div>
-            <p className="note" style={{ marginTop: 8 }}>Paste it into the extension’s <b>License</b> box. One key works on up to 3 browsers.</p>
+            <p className="note" style={{ marginTop: 8 }}>Paste it into the extension’s <b>License</b> box. One key works on up to 3 browsers for each studio. Need to free one? <Link href="/support" style={{ textDecoration: 'underline' }}>Write to us</Link>.</p>
           </div>
           <div className="card" id="reply">
             <span className={'status ' + (reply && reply.plan === 'subscription' ? 'active' : 'trial')}>{!reply ? '…' : reply.plan === 'subscription' ? 'Aurora Reply · Subscribed' : reply.plan === 'free' ? 'Aurora Reply · Free plan' : 'Aurora Reply · Free trial'}</span>
@@ -129,7 +130,7 @@ function View() {
               {me.subscriptions.some(s => s.provider === 'paypal' && s.status === 'active') && <button className="btn" onClick={cancelPayPal}>Cancel PayPal subscription</button>}
             </div>
           </div>
-          {!hasSub && <div className="card"><h2 style={{ fontSize: 22 }}>Subscribe</h2><p className="muted" style={{ margin: '8px 0 14px' }}>All 3 extensions — launch price while the offer lasts.</p><CheckoutButtons plan="bundle" primary /></div>}
+          {!hasSub && <div className="card"><h2 style={{ fontSize: 22 }}>Subscribe</h2><p className="muted" style={{ margin: '8px 0 14px' }}><Offer on="All 3 studios for $10/month — launch price, locked while you stay." off="All 3 studios for $20/month." /></p><CheckoutButtons plan="bundle" primary /></div>}
         </div>
       </div>
     </div>

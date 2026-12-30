@@ -8,8 +8,11 @@ import zlib from 'node:zlib';
 
 const out = 'dist/public_html';
 fs.rmSync('out', { recursive: true, force: true }); fs.rmSync('dist', { recursive: true, force: true });
-execSync('npx next build', { stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_PREVIEW: '', PREVIEW_BASE_PATH: '' } });
+// The live site counts visits with this Google Analytics ID (public in every page). Without it an upload would switch the statistics off.
+execSync('npx next build', { stdio: 'inherit', env: { NEXT_PUBLIC_GA_ID: 'G-G6LESST662', ...process.env, NEXT_PUBLIC_PREVIEW: '', PREVIEW_BASE_PATH: '' } });
 fs.cpSync('out', out, { recursive: true });
+// One layout serves both languages, so the exporter writes lang="en" everywhere: correct it in the Spanish files.
+for (const f of fs.readdirSync(path.join(out, 'es'), { recursive: true })) if (f.endsWith('.html')) { const p = path.join(out, 'es', f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace('<html lang="en"', '<html lang="es"')); }
 fs.cpSync('hostgator/api', path.join(out, 'api'), { recursive: true });
 fs.copyFileSync('hostgator/public_html.htaccess', path.join(out, '.htaccess'));
 // Files that must live at the site root (for example a domain-verification file): everything in site-root/ except its README.

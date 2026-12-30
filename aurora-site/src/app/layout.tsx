@@ -7,7 +7,7 @@ import { Analytics } from '@/components/Analytics';
 
 export const metadata: Metadata = {
   title: { default: 'Aurora: Facebook, Instagram & TikTok Engagement Tools', template: '%s · Aurora Studios' },
-  description: 'Browser extensions that help you like, comment and follow on Facebook, Instagram and TikTok at a steady pace. Preview first. 3-day free trial.',
+  description: 'Browser extensions that like, comment and follow on Facebook, Instagram and TikTok at a steady pace, and help you answer your comments. Preview first. 3-day free trial.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://getaurorastudios.com'),
   alternates: { canonical: './' },
   openGraph: {
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'Aurora: Facebook, Instagram & TikTok Engagement Tools', description: 'Extensions for steady, previewed engagement, plus Aurora Reply and a free data extractor.', images: ['/og-v2.png'] },
 };
 
-/** Applies a saved dark choice before first paint so the page never flashes light. */
-const THEME_BOOT = "try{if(localStorage.getItem('aurora-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}";
+/** Spanish pages say so (the upload build also writes it into their files). Applies a saved dark choice before first paint so the page never flashes light. */
+const THEME_BOOT = "try{if(localStorage.getItem('aurora-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}if(location.pathname.indexOf('/es/')===0)document.documentElement.lang='es'";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

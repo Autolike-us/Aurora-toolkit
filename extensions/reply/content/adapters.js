@@ -33,6 +33,9 @@
     }
     return out;
   }
+  // a date/time tooltip Facebook keeps inside the comment ("Friday, December 18, 2026 at 1:55 PM", "viernes, 18 de diciembre de 2026 a las 13:55")
+  const STAMP = /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4},?\s+(?:at\s+)?\d{1,2}:\d{2}(?:\s*[ap]\.?\s?m\.?)?|^(?:(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo),?\s+)?\d{1,2}\s+de\s+[a-zé]+\s+de\s+\d{4},?\s+(?:a las\s+)?\d{1,2}:\d{2}(?:\s*[ap]\.?\s?m\.?)?/i;
+  A.stripStamp = (t) => String(t || '').replace(STAMP, '').replace(/^[\s,·]+/, '');
   /** The comment's own words: walk the text, skipping nested replies (parts that hold a different Reply button). */
   function parse(container, lab) {
     const others = replyLabels(container).filter((l) => l !== lab && !l.contains(lab) && !lab.contains(l));
@@ -50,7 +53,7 @@
     const authorEl = Array.from(container.querySelectorAll('a[href]')).find((a) => { const t = txt(a); return t && t.length <= 80 && !ACTION.test(t) && !/^(https?:|www\.)/i.test(t) && !/^@/.test(t) && !(a.parentElement && Array.from(function* () { let p = a; while (p && p !== container) { yield p; p = p.parentElement; } }()).some(foreign)); });
     const author = txt(authorEl).replace(/\s+/g, ' ');
     const body = pieces.filter((p) => !(authorEl && authorEl.contains(p.node)) && p.t !== author && !ACTION.test(p.t)).map((p) => p.t);
-    return { author, text: body.join(' ').replace(/\s+/g, ' ').trim() };
+    return { author, text: A.stripStamp(body.filter((t) => !(STAMP.test(t) && !A.stripStamp(t).trim())).join(' ').replace(/\s+/g, ' ').trim()) };
   }
   function containerFor(btn, scope) {
     for (let el = btn.parentElement, i = 0; el && el !== scope.parentElement && i < 10; el = el.parentElement, i++) {
@@ -150,12 +153,16 @@
     else if (p === 'instagram') { const sc = scope || document; caption = first(['article h1', 'main article ul li h1', 'div[role="dialog"] h1'], sc) || (scope ? first(['h1'], scope) : ''); author = first(['article header a[href^="/"]', 'div[role="dialog"] header a[href^="/"]', 'header a[href^="/"]'], sc); }
     else if (p === 'facebook') {
       const posts = Array.from(document.querySelectorAll('[role="article"]')).filter((a) => !/^(comment|reply)/i.test(a.getAttribute('aria-label') || '') && !a.parentElement.closest('[role="article"]'));
-      const post = scope || posts[0] || document;
+      // a post opened over the feed sits in a dialog: read that one, never the feed post behind it
+      const dlg = Array.from(document.querySelectorAll('[role="dialog"]')).filter(visible).pop();
+      const inDlg = dlg ? posts.filter((a) => dlg.contains(a)) : [];
+      const post = scope || inDlg[0] || (dlg && !posts.some((a) => dlg.contains(a)) && dlg.querySelector('[role="article"]') ? dlg : null) || posts[0] || document;
       const firstV = (sels, sc) => { for (const q of sels) { const e = sc.querySelector(q); const t = e ? visibleText(e) : ''; if (t) return t; } return ''; };
       caption = firstV(['[data-ad-preview="message"]', '[data-ad-comet-preview="message"]', '[data-ad-rendering-role="story_message"]'], post) || fbBodyText(post); author = first(['h2 a', 'h3 a', 'strong a', 'h2', 'h3'], post);
     }
     // the page's own description, only where the page IS one post (a photo, video, reel or post page) — never on a feed
     if (!caption && (!scope || /\/(photo|photos|posts|videos|watch|reel|reels|permalink|story)\b|[?&](story_fbid|fbid|v)=/.test(location.pathname + location.search))) { const m = document.querySelector('meta[property="og:description"]'); caption = (m && m.content) || ''; }
+    caption = caption.replace(/\s+/g, ' ').replace(/(?:^|\s)(?:\S\s){7,}\S(?=\s|$)/g, ' ');
     return { caption: caption.replace(/\s+/g, ' ').trim().slice(0, 800), author: author.replace(/\s+/g, ' ').trim().slice(0, 80) };
   };
 
@@ -182,6 +189,20 @@
     return null;
   };
 
+  /** Bring a comment into view. On TikTok only the comment list itself is scrolled: scrollIntoView also scrolls the video feed
+      around it, which moves TikTok to another video and closes the comments (and the reply box with them). */
+  A.scrollTo = (el, smooth) => {
+    if (!el) return;
+    if (A.platformId() !== 'tiktok') { try { el.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); } catch (_) {} return; }
+    for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+      const oy = getComputedStyle(p).overflowY;
+      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && p.scrollHeight > p.clientHeight + 1) {
+        const r = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
+        if (r.top < pr.top || r.bottom > pr.bottom) p.scrollTop += (r.top + r.height / 2) - (pr.top + pr.height / 2);
+        return;
+      }
+    }
+  };
   /* ---------- the reply box ---------- */
   const isEditable = (el) => !!el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|)$/i.test(el.type || '')) || el.isContentEditable);
   A.editables = (scope) => Array.from((scope || document).querySelectorAll('textarea, input, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"], [role="textbox"], [data-lexical-editor="true"]')).filter((e) => isEditable(e) && visible(e));
@@ -235,7 +256,7 @@
     const eds = A.editables();
     const snap = { before: new Set(eds), vals: new Map(eds.map((e) => [e, valOf(e)])), active: document.activeElement };
     const trace = A.lastTrace = { platform: A.platformId(), editablesBefore: eds.length, btn: { tag: c.btn.tagName.toLowerCase(), role: c.btn.getAttribute('role') || '', w: Math.round(c.btn.getBoundingClientRect().width), h: Math.round(c.btn.getBoundingClientRect().height) }, tries: [], result: 'none' };
-    try { c.el.scrollIntoView({ block: 'center' }); } catch (_) {}
+    A.scrollTo(c.el);
     await sleep(200);
     const targets = clickTargets(c).slice(0, 4);
     for (let i = 0; i < targets.length; i++) {
@@ -244,7 +265,8 @@
       try { tg.click(); } catch (_) {}
       for (let ms = 0; ms < wait; ms += 100) {
         await sleep(100);
-        if (ms === 500) realClick(tg);
+        // a second, 'realer' click only when the first one visibly did nothing (clicking twice closes TikTok's reply box again)
+        if (ms === 500 && A.editables().length === eds.length && document.activeElement === snap.active) realClick(tg);
         const box = findBox(c, snap);
         if (box) { t.box = kind(box); t.box.isNew = !snap.before.has(box); trace.result = 'found'; return box; }
       }

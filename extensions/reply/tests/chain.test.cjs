@@ -29,7 +29,7 @@ const cleanup = () => pids.forEach((p) => { try { process.kill(p, 'SIGTERM'); } 
   need(/0 of 4/.test(await opts.textContent('#meterText')), 'the real PHP server accepts the key (CORS and payload fine) and reports 0 of 4 drafts used');
 
   const page = await ctx.newPage(); await page.goto('https://www.instagram.com/p/ABC/'); await page.waitForSelector('button.pill', { timeout: 8000 });
-  await page.click('button.pill'); await page.locator('[data-draft="0"]').click(); await page.waitForSelector('textarea.dt', { timeout: 10000 });
+  await page.click('button.pill'); await page.locator('[data-draft="0"]').click(); await page.waitForSelector('#write1', { timeout: 8000 }); need(!!(await page.$('#prenote')), 'first time: the panel shows the count and style before anything is written (no draft spent yet)'); await page.locator('[data-count="3"]').click(); await page.click('#write1'); await page.waitForSelector('textarea.dt', { timeout: 10000 });
   const drafts = await page.locator('textarea.dt').evaluateAll((a) => a.map((x) => x.value));
   need(drafts.length === 3 && drafts[0] === 'Thanks so much! 😊' && /3 of 4/.test(await page.textContent('.hd')), 'three drafts come back through the whole chain and the meter says 3 of 4');
   const log = fs.readFileSync(path.join(tmp, 'anthropic.log'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));

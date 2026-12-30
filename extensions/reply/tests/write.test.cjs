@@ -37,7 +37,7 @@ const H = (daysAgo, platform, comment, mode) => ({ ts: NOW - daysAgo * DAY, plat
   };
   await pg.route('**/*', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: read('options.html').replace(/<link rel="stylesheet" href="ui.css">/, '<style>' + read('ui.css') + '</style>').replace(/<script src="[^"]*"><\/script>/g, '').replace(/<img src="icons\/[^"]*"[^>]*>/g, '') }));
   await pg.goto('https://example.test/options.html'); await pg.evaluate(stub);
-  await pg.evaluate((h) => { window.__store.history = h; }, hist);
+  await pg.evaluate((h) => { window.__store.history = h; }, hist.map((x) => ({ ...x, ts: Date.now() - (NOW - x.ts) })));
   for (const f of ['profiles.js', 'write.js', 'options.js']) await pg.addScriptTag({ content: read(f) }); await pg.waitForTimeout(250);
   await pg.click('.nav[data-view=write]'); await pg.waitForTimeout(100);
   check('Write: the tab is in the menu with a NEW badge and opens the writer', /NEW/.test(await pg.textContent('.nav[data-view=write]')) && !(await pg.isHidden('#view-write')) && /Write a post in your voice/.test(await pg.textContent('#view-write h1')));
@@ -62,7 +62,7 @@ const H = (daysAgo, platform, comment, mode) => ({ ts: NOW - daysAgo * DAY, plat
   await pg.click('#iRange [data-d="7"]'); await pg.waitForTimeout(50);
   check('Write: changing the time range updates the ideas without errors', (await pg.locator('#ideas .qrow').count()) >= 1 && errs.length === 0, errs.join(' | '));
   const m = JSON.parse(read('manifest.json'));
-  check('manifest: 1.2.0, still only the "storage" permission and no new hosts', m.version === '1.2.0' && JSON.stringify(m.permissions) === '["storage"]' && JSON.stringify(m.host_permissions) === '["https://getaurorastudios.com/*"]');
+  check('manifest: 1.2.0 or later, still only the "storage" permission and no new hosts', /^1\.([2-9]|\d{2,})\./.test(m.version) && JSON.stringify(m.permissions) === '["storage"]' && JSON.stringify(m.host_permissions) === '["https://getaurorastudios.com/*"]');
   check('the dashboard loads write.js before options.js and the code never presses Send or Post', /write\.js"><\/script><script src="options\.js/.test(read('options.html')) && !/\.submit\(|requestSubmit|key:\s*'Enter'/.test(read('options.js') + read('write.js')));
   await b.close(); done();
 })().catch((e) => { console.error(e); process.exit(1); });

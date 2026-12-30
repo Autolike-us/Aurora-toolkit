@@ -57,7 +57,12 @@ const KEY = 'AUR-SYNC-TEST-0001';
   await B.opts.click('.nav[data-view=settings]'); await B.opts.click('#bkToggle [data-b=on]'); await B.opts.waitForTimeout(1200);
   need(JSON.stringify((await api({ action: 'get' })).data).includes('CHANGED WHILE OFF'), 'turning it back on saves the latest voices');
 
+  // 3b. clearing a box on purpose is kept: the next check does not bring the old text back (1.2.8 retest: old facts returned)
+  await B.opts.click('.nav[data-view=voice]'); await B.opts.fill('#about', ''); await B.opts.fill('#samples', ''); await B.opts.waitForTimeout(600);
+  const pl = await B.sw.evaluate(async () => { const r = await AuroraSync.pull(); return { r, v: (await chrome.storage.local.get('voice')).voice || {} }; });
+  need(!(pl.v.about || '') && !pl.r.restored && !JSON.stringify((await api({ action: 'get' })).data.profiles[Object.keys((await api({ action: 'get' })).data.profiles)[0]].voice.about || '').includes('CHANGED WHILE OFF'), 'a box cleared on purpose stays cleared after a backup check, and the backup is updated');
   // 4. delete all my data also deletes the saved copy and stays deleted
+  await B.opts.click('.nav[data-view=settings]');
   await B.opts.click('#wipe'); await B.opts.waitForTimeout(800);
   need((await api({ action: 'get' })).data === null, '"Delete all my data" also removes the saved copy from the server');
   await B.ctx.close();

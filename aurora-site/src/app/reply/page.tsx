@@ -10,6 +10,7 @@ import { ReplyPlans } from '@/components/ReplyPlans';
 export const metadata: Metadata = {
   title: 'Aurora Reply — comment replies in your voice',
   description: 'Aurora Reply drafts replies to your Facebook, Instagram and TikTok comments in your own voice. Choose 1, 2 or 3 options, edit, and press Send yourself. Start free.',
+  alternates: { canonical: '/reply/', languages: { en: '/reply/', es: '/es/reply/', 'x-default': '/reply/' } },
   openGraph: { title: 'Aurora Reply — answer your comments in your own voice', description: 'AI reply drafts for Facebook, Instagram and TikTok comments. You stay in control: it never sends anything.', images: [{ url: '/reply-panel.png' }] },
 };
 
@@ -29,11 +30,11 @@ const APP_LD = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
 
 export default function ReplyPage() {
   return (
-    <main>
+    <main className="rpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_LD) }} />
       <section className="rhero"><div className="wrap rgrid">
         <div>
-          <div className="rtitle"><Image src="/reply-icon.png" alt="Aurora Reply icon" width={72} height={72} className="ricon" /><span className="rtag">New</span></div>
+          <div className="rtitle"><Image src="/reply-icon.png" alt="Aurora Reply icon" width={72} height={72} className="ricon" /></div>
           <span className="eyebrow">AI comment replies · 3-day free trial</span>
           <h1>Aurora <em>Reply</em></h1>
           <p className="lead">{REPLY.tagline}</p>

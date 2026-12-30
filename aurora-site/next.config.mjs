@@ -5,6 +5,7 @@ export default {
   poweredByHeader: false,
   output: 'export',
   trailingSlash: true,
+  env: { NEXT_PUBLIC_BUILD_TIME: new Date().toISOString() }, // see src/lib/useNow.ts
   images: { unoptimized: true },
   basePath: process.env.PREVIEW_BASE_PATH || '',
 };

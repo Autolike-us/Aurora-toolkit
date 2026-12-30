@@ -48,7 +48,7 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     check('with no payment provider configured the pricing page says subscriptions open soon and shows no pay buttons', (await page.locator('.priceband .pricecard button:has-text("Subscribe")').count()) === 0);
     // PayPal configured (fake credentials): only the PayPal button shows, and checkout fails politely because PayPal cannot be reached here
     fs.writeFileSync(cfg, fs.readFileSync(cfg, 'utf8').replace('return array (', "return array ('paypal_client_id' => 'x', 'paypal_client_secret' => 'y', 'paypal_plan_bundle' => 'P-1', 'paypal_plan_bundle_launch' => 'P-2', 'paypal_plan_facebook' => 'P-3', "));
-    await page.waitForTimeout(2500); // PHP's opcache re-reads a changed config file after about 2 seconds
+    await page.waitForTimeout(4500); // PHP's opcache re-reads a changed config file after 2 to 3 seconds
     await page.goto(site + '/pricing/'); await page.waitForSelector('.priceband .pricecard button:has-text("PayPal")');
     check('once PayPal is configured only the PayPal button is offered (no card button)', (await page.locator('.priceband .pricecard button:has-text("card")').count()) === 0);
     await page.click('.priceband .pricecard button:has-text("PayPal")'); await page.waitForSelector('.msg.err');
@@ -61,7 +61,7 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     const zres = await page.request.get(site + '/downloads/aurora-extract-latest.zip');
     const buf = await zres.body();
     check('the download is a real zip containing the extension manifest', zres.ok() && buf.slice(0, 2).toString() === 'PK' && buf.includes(Buffer.from('manifest.json')));
-    check('the bundled extension includes the Health check (core/audit.js) and the page shows the current version', buf.includes(Buffer.from('core/audit.js')) && /v0\.4\.0/.test(await page.textContent('.cta')));
+    check('the bundled extension includes the Health check (core/audit.js) and the page shows the current version', buf.includes(Buffer.from('core/audit.js')) && /v0\.5\.11/.test(await page.textContent('.cta')));
     check('the extract page features the Health check: five checks, a sample report image that loads, and it is linked from the top', (await page.locator('#health .auditx-item').count()) === 5 && (await page.locator('#health img').evaluate((i) => i.complete && i.naturalWidth > 500)) && (await page.locator('.xhero a[href="#health"]').count()) === 1);
     check('the extract FAQ explains the Health check and says it uses no AI service', /Health check/.test(await page.textContent('main')) && /no AI service/.test(await page.textContent('main')));
     check('the extract page lists all three platforms and the export formats', (await page.locator('.xcard').count()) === 3 && /Excel/.test(await page.textContent('.xexports')));
@@ -72,13 +72,13 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     await page.goto(site + '/support/');
     check('the support page offers the Telegram channel and the support email', (await page.getAttribute(`a[href="${TG}"]`, 'href')) === TG && /support@getaurorastudios.com/.test(await page.textContent('main')));
     await page.goto(site + '/reply/');
-    check('Aurora Reply has its own page with the steps, the features, the privacy promise and the Telegram link', /Aurora/.test(await page.textContent('h1')) && (await page.locator('.rstep').count()) === 3 && (await page.locator('.rfeat .rf').count()) === 8 && /never presses Send/.test(await page.textContent('.rcallout >> nth=0')) && (await page.locator(`a[href="${TG}"]`).count()) >= 1);
+    check('Aurora Reply has its own page with the steps, the features, the privacy promise and the Telegram link', /Aurora/.test(await page.textContent('h1')) && (await page.locator('.rstep').count()) === 3 && (await page.locator('.rfeat .rf').count()) === 9 && /never presses Send/.test(await page.textContent('.rcallout >> nth=0')) && (await page.locator(`a[href="${TG}"]`).count()) >= 1);
     await page.waitForSelector('.rplans');
     check('the Reply page shows the plans from the server: free trial, 10 free replies, packs and subscriptions', /3-day free trial/.test(await page.textContent('#plans')) && /10\s*replies a month/.test(await page.textContent('#plans')) && (await page.locator('#plans .rpack').count()) === 4 && /150/.test(await page.textContent('#plans')) && /\$5/.test(await page.textContent('#plans')) && /\$12/.test(await page.textContent('#plans')));
-    check('the Reply page leads with "Start my free trial" to the sign-up page', (await page.locator('a.btn.primary.lg[href*="/signup/"]').count()) >= 1);
+    check('the Reply page leads with "Add to Chrome" and offers the free trial next to it', (await page.locator('.rhero a.btn.primary.lg[href*="chromewebstore.google.com"]').count()) === 1 && (await page.locator('.rhero a.btn.lg[href*="/signup/"]').count()) >= 1);
     check('the nav and the footer link to Aurora Reply, and the home page advertises it', (await page.locator('header.nav a[href="/reply/"]').count()) === 1 && (await page.locator('footer.site a[href="/reply/"]').count()) === 1 && await (async () => { await page.goto(site + '/'); return (await page.locator('#reply .replybanner').count()) === 1; })());
     await page.goto(site + '/download/');
-    check('the download page offers the free extension without needing an account', (await page.locator('.freebanner a[download]').count()) === 1);
+    check('the download page offers Extract and Reply without needing an account', (await page.locator('.freebanner a[download]').count()) === 2);
     await page.goto(site + '/legal/privacy/');
     check('the privacy policy covers the free extension and no longer names old providers', /Aurora Extract/.test(await page.textContent('main')) && !/Supabase|Vercel/.test(await page.textContent('main')));
     // ---- theme switch, social-preview tags, robots/sitemap, mobile fit
@@ -96,7 +96,7 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     const lightContrast = await page.evaluate(() => { const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(); const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }; const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }; return ['--ink', '--muted', '--faint', '--accent'].map((t) => cr(v(t), v('--paper'))); });
     check('light theme text colours meet 4.5:1 contrast too (small grey text fixed)', lightContrast.every((c) => c >= 4.5));
     await page.goto(site + '/extract/');
-    check('pages carry a canonical link and a social-preview image on the real domain', /^https:\/\/getaurorastudios\.com\/extract\/$/.test(await page.getAttribute('link[rel=canonical]', 'href')) && /^https:\/\/getaurorastudios\.com\/og\.png$/.test(await page.getAttribute('meta[property="og:image"]', 'content')) && (await page.getAttribute('meta[name="twitter:card"]', 'content')) === 'summary_large_image');
+    check('pages carry a canonical link and a social-preview image on the real domain', /^https:\/\/getaurorastudios\.com\/extract\/$/.test(await page.getAttribute('link[rel=canonical]', 'href')) && /^https:\/\/getaurorastudios\.com\/og-v2\.png$/.test(await page.getAttribute('meta[property="og:image"]', 'content')) && (await page.getAttribute('meta[name="twitter:card"]', 'content')) === 'summary_large_image');
     const robots = await (await page.request.get(site + '/robots.txt')).text(), smap = await (await page.request.get(site + '/sitemap.xml')).text();
     check('robots.txt hides account/API pages and points at the sitemap', /Disallow: \/account\//.test(robots) && /Sitemap: https:\/\/getaurorastudios\.com\/sitemap\.xml/.test(robots));
     check('the sitemap lists the public pages including the free extractor and support', /\/extract\//.test(smap) && /\/support\//.test(smap) && /\/pricing\//.test(smap) && !/\/account\//.test(smap));
@@ -104,6 +104,49 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     check('the social-preview image exists and is a PNG', og.ok() && (await og.body()).slice(1, 4).toString() === 'PNG');
     const mob = await (await browser.newContext({ viewport: { width: 390, height: 800 } })).newPage();
     for (const u of ['/', '/pricing/', '/support/', '/extract/', '/reply/', '/download/', '/signup/']) { await mob.goto(site + u); check(`no sideways scrolling on a phone: ${u}`, await mob.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); }
+    // the phone menu
+    await mob.goto(site + '/');
+    check('on a phone the menu is closed at first and its button says so', !(await mob.isVisible('#main-menu')) && (await mob.getAttribute('.menubtn', 'aria-expanded')) === 'false');
+    await mob.click('.menubtn');
+    const shown = await mob.$$eval('#main-menu a', a => a.filter(x => x.offsetParent).map(x => x.getAttribute('href')));
+    check('the menu button opens every page: studios, Reply, Extract, pricing, download, help and sign in', ['/products/facebook/', '/products/instagram/', '/products/tiktok/', '/reply/', '/extract/', '/pricing/', '/download/', '/support/', '/login/'].every(h => shown.includes(h)));
+    await mob.keyboard.press('Escape'); check('Escape closes the menu', !(await mob.isVisible('#main-menu')));
+    await mob.click('.menubtn'); await mob.click('#main-menu a[href="/pricing/"]'); await mob.waitForURL('**/pricing/');
+    check('choosing a page opens it and closes the menu', !(await mob.isVisible('#main-menu')));
+    // the launch offer follows the visitor's calendar, not the day the site was built
+    const at = async (iso) => { const c = await browser.newContext(); await c.clock.setFixedTime(new Date(iso)); const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); const out = {}; for (const u of ['/', '/pricing/']) { await p.goto(site + u); await p.waitForTimeout(400); out[u] = (await p.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll('script,style').forEach(x => x.remove()); return b.textContent; })).replace(/\s+/g, ' '); } await c.close(); return { ...out, errs }; };
+    const before = await at('2027-01-10T12:00:00Z'), after = await at('2027-02-10T12:00:00Z');
+    check('during the launch offer the site shows it', /LAUNCH OFFER/.test(before['/']) && /for \$10\/month/.test(before['/pricing/']));
+    check('after January 15, 2027 no page promises the launch price any more', ['/', '/pricing/'].every(u => !/LAUNCH OFFER|launch offer|Launch window|locked while/.test(after[u].replace(/What happens to my launch price later\?.*?regular price applies\./g, ''))) && /\$20\/month for all three/.test(after['/pricing/']));
+    check('changing the date causes no page errors', before.errs.length === 0 && after.errs.length === 0);
+    for (const u of ['/products/facebook/', '/products/instagram/', '/products/tiktok/']) { await page.goto(site + u); await page.evaluate(async () => { for (const i of document.images) { i.scrollIntoView(); await i.decode().catch(() => {}); } }); check('all pictures load on ' + u, await page.evaluate(() => document.images.length >= 4 && [...document.images].every(i => i.naturalWidth > 0))); }
+    // What's new, and the Spanish site
+    const es = await (await browser.newContext()).newPage(); es.setDefaultTimeout(15000); es.on('pageerror', e => { throw e; });
+    await es.goto(site + '/whats-new/'); check('the What’s new page lists the releases with dates, newest first', await es.evaluate(() => { const d = [...document.querySelectorAll('.newslist time')].map(t => t.dateTime); return d.length > 5 && d.join() === [...d].sort().reverse().join(); }));
+    check('the menu, the footer and the home page lead to What’s new', (await es.locator('footer a[href="/whats-new/"]').count()) === 1 && (await es.goto(site + '/'), await es.locator('main a[href="/whats-new/"]').count()) === 1);
+    await es.goto(site + '/pricing/'); await es.click('.langbtn'); await es.waitForURL(site + '/es/pricing/'); await es.waitForFunction(() => document.documentElement.lang === 'es');
+    check('ES opens the same page in Spanish', /Empieza gratis/.test(await es.textContent('h1')));
+    await es.click('.langbtn'); await es.waitForURL(site + '/pricing/'); await es.waitForFunction(() => document.documentElement.lang === 'en');
+    check('EN goes back to the same page in English', /Start free/.test(await es.textContent('h1')));
+    const ESP = ['', 'pricing/', 'products/facebook/', 'products/instagram/', 'products/tiktok/', 'reply/', 'extract/', 'download/', 'support/', 'about/', 'whats-new/', 'signup/', 'login/'], wrong = [], english = /\b(the|and|your|you|with|from|this|month|trial|start free|sign in|see|get)\b/i, ENGLISH_ONLY = /^\/(legal\/|account\/|openshorts\/|downloads\/)/;
+    for (const p of ESP) {
+      const r = await es.goto(site + '/es/' + p); await es.waitForTimeout(150);
+      const d = await es.evaluate(() => { const o = [document.title], w = document.createTreeWalker(document.body, 4); while (w.nextNode()) if (!/SCRIPT|STYLE/.test(w.currentNode.parentElement.tagName)) o.push(w.currentNode.textContent.trim()); return { text: o, lang: document.documentElement.lang, h1: document.querySelectorAll('h1').length, alt: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + ' ' + new URL(l.href).pathname), canon: new URL(document.querySelector('link[rel=canonical]').href).pathname, links: [...document.querySelectorAll('a[href^="/"]:not(.langbtn)')].map(a => a.getAttribute('href')) }; });
+      if (r.status() !== 200 || d.lang !== 'es' || d.h1 !== 1 || d.canon !== '/es/' + p || !d.alt.includes('en /' + p) || !d.alt.includes('es /es/' + p)) wrong.push(p + ' ' + JSON.stringify({ ...d, text: 0, links: 0 }));
+      // names of buttons inside the extensions stay in English: they are quoted, in bold, or in brackets
+      for (const t of d.text) if (english.test(t.replace(/“[^”]*”|\([^)]*\)/g, ''))) wrong.push(p + ' english: ' + t);
+      for (const l of d.links) if (!l.startsWith('/es/') && !ENGLISH_ONLY.test(l)) wrong.push(p + ' leaves Spanish: ' + l);
+    }
+    if (wrong.length) console.log(wrong.join('\n'));
+    check('all 13 Spanish pages load, are marked as Spanish, point to their English twin, have no English text left and keep links in Spanish', wrong.length === 0);
+    await es.goto(site + '/es/login/'); await es.fill('#email', 'e2e@example.com'); await es.fill('#password', 'wrong password'); await es.click('button.primary'); await es.waitForSelector('.msg.err');
+    check('a wrong password is explained in Spanish', /no es correcto/.test(await es.textContent('.msg.err')));
+    const esAt = async iso => { const c = await browser.newContext(); await c.clock.setFixedTime(new Date(iso)); const p = await c.newPage(); let o = ''; for (const u of ['/es/', '/es/pricing/']) { await p.goto(site + u); await p.waitForTimeout(400); o += await p.evaluate(() => document.body.innerText); } await c.close(); return o; };
+    const esOn = await esAt('2027-01-10T12:00:00Z'), esOff = await esAt('2027-02-10T12:00:00Z');
+    check('the Spanish pages also stop promising the launch price after January 15, 2027', /OFERTA DE LANZAMIENTO/.test(esOn) && /15 de enero de 2027/.test(esOn) && !/oferta de lanzamiento|15 de enero/i.test(esOff) && /\$20 al mes/.test(esOff));
+    const small = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage(), wide = [];
+    for (const p of ESP) { await small.goto(site + '/es/' + p); await small.waitForTimeout(100); const o = await small.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) wide.push(p + ' ' + o); }
+    check('no Spanish page scrolls sideways on a small phone ' + wide.join(), wide.length === 0);
     console.log('\n' + passed + ' e2e checks passed');
   } finally { await browser.close(); srv.kill(); }
 })().catch(e => { console.error(e); srv.kill(); process.exit(1); });
