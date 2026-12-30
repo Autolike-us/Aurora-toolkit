@@ -8,6 +8,7 @@ import { PlatformRow } from '@/components/PlatformIcon';
 import { PricingPlans } from '@/components/PricingPlans';
 import { ProductCards } from '@/components/ProductCards';
 import { StudioMock } from '@/components/StudioMock';
+import { WebBanner } from '@/components/WebBanner';
 import { TRIAL_DAYS } from '@/lib/pricing';
 import { COMMON_FEATURES_ES, EXTRACT_ES as EXTRACT, REPLY_ES as REPLY } from '@/lib/products.es';
 import { pageMeta } from '@/lib/seo';
@@ -92,6 +93,8 @@ export default function Inicio() {
           </div>
         </div>
       </div></section>
+
+      <WebBanner />
 
       <section className="block" id="how"><div className="wrap workflow">
         <div>

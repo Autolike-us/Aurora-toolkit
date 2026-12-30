@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PRODUCTS } from '@/lib/products';
 import { useLang } from '@/lib/useLang';
 import { SUPPORT } from '@/lib/support';
+import { AURORA_WEB } from '@/lib/web';
 import { Brand } from './Brand';
 import { PlatformIcon } from './PlatformIcon';
 
@@ -15,7 +16,7 @@ export function Footer() {
       <div className="cols">
         <div><Brand /><p className="muted" style={{ marginTop: 12, maxWidth: 280, fontSize: 14 }}>{t('Browser extensions for Facebook, Instagram and TikTok. You stay in control.', 'Extensiones de navegador para Facebook, Instagram y TikTok. Tú tienes el control.')}</p></div>
         <div><h4>{t('The studios', 'Los estudios')}</h4>{PRODUCTS.map(p => <Link className="l footer-id" key={p.id} href={href(`/products/${p.slug}`)}><PlatformIcon id={p.id} size="xs" />{t(`${p.short} Studio`, `Estudio ${p.short}`)}</Link>)}</div>
-        <div><h4>Aurora</h4>{L('/pricing', 'Pricing', 'Precios')}{L('/reply', 'Aurora Reply', 'Aurora Reply')}{L('/extract', 'Aurora Extract (free)', 'Aurora Extract (gratis)')}{L('/download', 'Download', 'Descargar')}{L('/whats-new', 'What’s new', 'Novedades')}{L('/account', 'My account', 'Mi cuenta')}<a className="l" href="/openshorts/">OpenShorts</a></div>
+        <div><h4>Aurora</h4>{L('/pricing', 'Pricing', 'Precios')}{L('/reply', 'Aurora Reply', 'Aurora Reply')}{L('/extract', 'Aurora Extract (free)', 'Aurora Extract (gratis)')}<a className="l" href={AURORA_WEB} hrefLang="es">Aurora Web (Querétaro)</a>{L('/download', 'Download', 'Descargar')}{L('/whats-new', 'What’s new', 'Novedades')}{L('/account', 'My account', 'Mi cuenta')}<a className="l" href="/openshorts/">OpenShorts</a></div>
         <div><h4>{t('Help', 'Ayuda')}</h4>{L('/support', 'Support & ideas', 'Soporte e ideas')}<Link className="l" href={lang === 'es' ? '/es/#faq' : '/#faq'}>{t('Questions', 'Preguntas')}</Link>{L('/about', 'About', 'Quiénes somos')}<a className="l" href={SUPPORT.telegram} target="_blank" rel="noopener noreferrer">{t('Telegram: bugs & ideas', 'Telegram: errores e ideas')}</a><a className="l" href={`mailto:${SUPPORT.email}`}>{t('Contact support', 'Escribir a soporte')}</a></div>
         <div><h4>{t('Legal', 'Legal (en inglés)')}</h4>{legal('/legal/terms', 'Terms of service', 'Términos del servicio')}{legal('/legal/privacy', 'Privacy policy', 'Política de privacidad')}{legal('/legal/refunds', 'Refunds & cancellation', 'Reembolsos y cancelación')}{legal('/legal/disclaimer', 'Platform disclaimer', 'Aviso sobre las plataformas')}</div>
       </div>

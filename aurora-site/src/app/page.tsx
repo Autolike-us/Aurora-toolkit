@@ -5,6 +5,7 @@ import { ProductCards } from '@/components/ProductCards';
 import { PlatformRow } from '@/components/PlatformIcon';
 import { Offer } from '@/components/Offer';
 import { StudioMock } from '@/components/StudioMock';
+import { WebBanner } from '@/components/WebBanner';
 import { COMMON_FEATURES } from '@/lib/products';
 import { TRIAL_DAYS } from '@/lib/pricing';
 import { EXTRACT, REPLY } from '@/lib/products';
@@ -90,6 +91,8 @@ export default function Home() {
           </div>
         </div>
       </div></section>
+
+      <WebBanner />
 
       <section className="block" id="how"><div className="wrap workflow">
         <div>

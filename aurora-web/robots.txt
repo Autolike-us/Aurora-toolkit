@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://web.getaurorastudios.com/sitemap.xml

@@ -452,3 +452,6 @@ footer .cols{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr}@media(max-width:900px)
 .newslist h2{font-size:25px;margin:0}.newslist .ver{display:inline-block;margin:8px 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
 .newslist ul{margin:8px 0 16px;padding-left:20px;line-height:1.65}.newslist li{margin:6px 0}
 @media(max-width:760px){.newslist article{grid-template-columns:1fr;gap:16px}}
+
+/* link to Aurora Web on the home page */
+.webbanner>div{flex:1 1 420px;max-width:700px}.webbanner .muted{display:block;margin-top:10px;font-size:16px;font-weight:400;letter-spacing:0;line-height:1.65}
