@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { EXTRACT } from '@/lib/products';
 import { SUPPORT } from '@/lib/support';
 import { ExtractIcon } from '@/components/ExtractIcon';
+import { DemoVideo } from '@/components/DemoVideo';
 import { PlatformIcon } from '@/components/PlatformIcon';
 import Image from 'next/image';
 import { Faq } from '@/components/Faq';
@@ -43,6 +44,12 @@ export default function ExtractPage() {
           <a className="demo" href="#install"><span className="play">▶</span>Install options</a>
         </div>
         <p className="fine">Chrome and Chromium browsers (Edge, Brave) on desktop · No account needed · Your data never leaves your computer</p>
+      </div></section>
+
+      <section className="block" id="video" style={{ paddingBottom: 0 }}><div className="wrap">
+        <div className="section-head"><div><span className="eyebrow">See it in 25 seconds</span><h2>From a page <em>to a spreadsheet.</em></h2></div></div>
+        <DemoVideo name="aurora-extract-promo" label="A 25-second video of Aurora Extract: pick a page, choose what to collect, and download the table as CSV, Excel or JSON" fallback="Your browser cannot play this video." />
+        <p className="muted center" style={{ fontSize: 13, marginTop: 10 }}>With sample data.</p>
       </div></section>
 
       <section className="block"><div className="wrap">

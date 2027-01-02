@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ExtractIcon } from '@/components/ExtractIcon';
 import { Faq } from '@/components/Faq';
+import { DemoVideo } from '@/components/DemoVideo';
 import { PlatformIcon } from '@/components/PlatformIcon';
 import { EXTRACT_ES as EXTRACT } from '@/lib/products.es';
 import { pageMeta } from '@/lib/seo';
@@ -37,6 +38,12 @@ export default function ExtractEs() {
           <a className="demo" href="#install"><span className="play">▶</span>Cómo instalarla</a>
         </div>
         <p className="fine">Chrome y navegadores Chromium (Edge, Brave) en una computadora · Sin cuenta · Tus datos nunca salen de tu computadora</p>
+      </div></section>
+
+      <section className="block" id="video" style={{ paddingBottom: 0 }}><div className="wrap">
+        <div className="section-head"><div><span className="eyebrow">Míralo en 25 segundos</span><h2>De una página <em>a una hoja de cálculo.</em></h2></div></div>
+        <DemoVideo name="aurora-extract-promo" label="Un video de 25 segundos de Aurora Extract, en inglés: elige una página, decide qué reunir y descarga la tabla en CSV, Excel o JSON" fallback="Tu navegador no puede reproducir este video." />
+        <p className="muted center" style={{ fontSize: 13, marginTop: 10 }}>Video en inglés, con datos de ejemplo.</p>
       </div></section>
 
       <section className="block"><div className="wrap">

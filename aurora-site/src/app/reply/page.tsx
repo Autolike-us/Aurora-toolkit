@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { REPLY, EXTRACT } from '@/lib/products';
 import { SUPPORT } from '@/lib/support';
+import { DemoVideo } from '@/components/DemoVideo';
 import { PlatformRow } from '@/components/PlatformIcon';
 import { Faq } from '@/components/Faq';
 import { ReplyPlans } from '@/components/ReplyPlans';
@@ -52,7 +53,7 @@ export default function ReplyPage() {
 
       <section className="block" style={{ paddingBottom: 0 }}><div className="wrap">
         <div className="section-head"><div><span className="eyebrow">See it in 15 seconds</span><h2>From comment to <em>a reply you’d write.</em></h2></div></div>
-        <div className="vidwrap"><video controls preload="none" playsInline poster="/video/aurora-reply-ad-poster.jpg" aria-label="A 15-second demo of Aurora Reply: open a comment, draft three replies in your voice, choose one and press Send yourself"><source src="/video/aurora-reply-ad.mp4" type="video/mp4" />Your browser cannot play this video.</video></div>
+        <DemoVideo name="aurora-reply-ad" label="A 15-second demo of Aurora Reply: open a comment, draft three replies in your voice, choose one and press Send yourself" fallback="Your browser cannot play this video." />
         <p className="muted center" style={{ fontSize: 13, marginTop: 10 }}>Sample comments are fictional. Aurora Reply never sends a reply for you.</p>
       </div></section>
 
