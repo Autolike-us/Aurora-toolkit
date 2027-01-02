@@ -115,11 +115,15 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     check('choosing a page opens it and closes the menu', !(await mob.isVisible('#main-menu')));
     // the launch offer follows the visitor's calendar, not the day the site was built
     const at = async (iso) => { const c = await browser.newContext(); await c.clock.setFixedTime(new Date(iso)); const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); const out = {}; for (const u of ['/', '/pricing/']) { await p.goto(site + u); await p.waitForTimeout(400); out[u] = (await p.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll('script,style').forEach(x => x.remove()); return b.textContent; })).replace(/\s+/g, ' '); } await c.close(); return { ...out, errs }; };
-    const before = await at('2027-01-10T12:00:00Z'), after = await at('2027-02-10T12:00:00Z');
+    const before = await at('2027-04-10T12:00:00Z'), after = await at('2027-05-10T12:00:00Z');
     check('during the launch offer the site shows it', /LAUNCH OFFER/.test(before['/']) && /for \$10\/month/.test(before['/pricing/']));
-    check('after January 15, 2027 no page promises the launch price any more', ['/', '/pricing/'].every(u => !/LAUNCH OFFER|launch offer|Launch window|locked while/.test(after[u].replace(/What happens to my launch price later\?.*?regular price applies\./g, ''))) && /\$20\/month for all three/.test(after['/pricing/']));
+    check('after April 15, 2027 no page promises the launch price any more', ['/', '/pricing/'].every(u => !/LAUNCH OFFER|launch offer|Launch window|locked while/.test(after[u].replace(/What happens to my launch price later\?.*?regular price applies\./g, ''))) && /\$20\/month for all three/.test(after['/pricing/']));
     check('changing the date causes no page errors', before.errs.length === 0 && after.errs.length === 0);
     for (const u of ['/products/facebook/', '/products/instagram/', '/products/tiktok/']) { await page.goto(site + u); await page.evaluate(async () => { for (const i of document.images) { i.scrollIntoView(); await i.decode().catch(() => {}); } }); check('all pictures load on ' + u, await page.evaluate(() => document.images.length >= 4 && [...document.images].every(i => i.naturalWidth > 0))); }
+    for (const [id, item] of [['facebook', 'mhgdggccedfkkjchioggkiofobpginhb'], ['instagram', 'mddjfdbegbpfijcacnijkjcelbjpfkpm'], ['tiktok', 'ofdfmbjiakddebphjcegggnebhaadbho']]) {
+      const found = []; for (const u of ['/download/', `/products/${id}/`, '/es/download/', `/es/products/${id}/`]) { await page.goto(site + u); found.push(await page.locator(`main a[href="https://chromewebstore.google.com/detail/${item}"]`).count()); }
+      check(`the ${id} studio has its own Chrome Web Store button on the download and studio pages, in both languages`, found.join() === '1,1,1,1');
+    }
     // What's new, and the Spanish site
     const es = await (await browser.newContext()).newPage(); es.setDefaultTimeout(15000); es.on('pageerror', e => { throw e; });
     await es.goto(site + '/whats-new/'); check('the What’s new page lists the releases with dates, newest first', await es.evaluate(() => { const d = [...document.querySelectorAll('.newslist time')].map(t => t.dateTime); return d.length > 5 && d.join() === [...d].sort().reverse().join(); }));
@@ -142,8 +146,8 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     await es.goto(site + '/es/login/'); await es.fill('#email', 'e2e@example.com'); await es.fill('#password', 'wrong password'); await es.click('button.primary'); await es.waitForSelector('.msg.err');
     check('a wrong password is explained in Spanish', /no es correcto/.test(await es.textContent('.msg.err')));
     const esAt = async iso => { const c = await browser.newContext(); await c.clock.setFixedTime(new Date(iso)); const p = await c.newPage(); let o = ''; for (const u of ['/es/', '/es/pricing/']) { await p.goto(site + u); await p.waitForTimeout(400); o += await p.evaluate(() => document.body.innerText); } await c.close(); return o; };
-    const esOn = await esAt('2027-01-10T12:00:00Z'), esOff = await esAt('2027-02-10T12:00:00Z');
-    check('the Spanish pages also stop promising the launch price after January 15, 2027', /OFERTA DE LANZAMIENTO/.test(esOn) && /15 de enero de 2027/.test(esOn) && !/oferta de lanzamiento|15 de enero/i.test(esOff) && /\$20 al mes/.test(esOff));
+    const esOn = await esAt('2027-04-10T12:00:00Z'), esOff = await esAt('2027-05-10T12:00:00Z');
+    check('the Spanish pages also stop promising the launch price after April 15, 2027', /OFERTA DE LANZAMIENTO/.test(esOn) && /15 de abril de 2027/.test(esOn) && !/oferta de lanzamiento|15 de abril/i.test(esOff) && /\$20 al mes/.test(esOff));
     const small = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage(), wide = [];
     for (const p of ESP) { await small.goto(site + '/es/' + p); await small.waitForTimeout(100); const o = await small.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) wide.push(p + ' ' + o); }
     check('no Spanish page scrolls sideways on a small phone ' + wide.join(), wide.length === 0);

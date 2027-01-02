@@ -5,6 +5,11 @@ export interface Release { date: string; product: 'facebook' | 'instagram' | 'ti
 
 /** What changed for customers, newest first. Add a new entry at the top for each version people can download. Both languages are needed. */
 export const NEWS: Release[] = [
+  { date: '2027-01-02', product: 'studios', version: 'Facebook 1.7.5 · Instagram 1.4.2 · TikTok 1.4.3', title: { en: 'All three studios are in the Chrome Web Store', es: 'Los tres estudios ya están en la Chrome Web Store' }, items: [
+    { en: 'Press Add to Chrome and paste your license key. No zip file and no Developer mode.', es: 'Presiona Agregar a Chrome y pega tu clave de licencia. Sin archivo zip ni modo de desarrollador.' },
+    { en: 'Chrome keeps the store version up to date for you.', es: 'Chrome mantiene al día la versión de la tienda por ti.' },
+    { en: 'The launch offer now runs until April 15, 2027.', es: 'La oferta de lanzamiento ahora sigue hasta el 15 de abril de 2027.' },
+  ] },
   { date: '2026-12-28', product: 'facebook', version: '1.7.5', title: { en: 'Know your groups, answer your customers', es: 'Conoce tus grupos, responde a tus clientes' }, items: [
     { en: 'Group results: see which of your group posts are published, waiting, declined or removed.', es: 'Resultados de grupos: mira cuáles de tus publicaciones están publicadas, en espera, rechazadas o eliminadas.' },
     { en: 'Customer finder: people in your own groups who ask for something you offer.', es: 'Buscador de clientes: personas de tus propios grupos que piden algo que tú ofreces.' },

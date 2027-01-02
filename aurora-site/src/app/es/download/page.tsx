@@ -6,9 +6,8 @@ import { PlatformIcon } from '@/components/PlatformIcon';
 import { EXTRACT_ES as EXTRACT, PRODUCTS_ES, REPLY_ES as REPLY } from '@/lib/products.es';
 import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = pageMeta({ title: 'Descargar e instalar', description: 'Instala Aurora Reply y Aurora Extract desde la Chrome Web Store, y descarga los estudios Aurora para Facebook, Instagram y TikTok.', path: '/es/download/' });
+export const metadata: Metadata = pageMeta({ title: 'Descargar e instalar', description: 'Instala los estudios Aurora para Facebook, Instagram y TikTok, Aurora Reply y Aurora Extract desde la Chrome Web Store.', path: '/es/download/' });
 
-const STORE: Record<string, string | undefined> = { facebook: process.env.NEXT_PUBLIC_CWS_FACEBOOK, instagram: process.env.NEXT_PUBLIC_CWS_INSTAGRAM, tiktok: process.env.NEXT_PUBLIC_CWS_TIKTOK };
 const U = { textDecoration: 'underline' };
 
 export default function Descargar() {
@@ -16,7 +15,7 @@ export default function Descargar() {
     <main><section className="block"><div className="wrap">
       <span className="eyebrow">Descargar</span>
       <h1 style={{ fontSize: 'clamp(34px,5vw,52px)', margin: '8px 0 12px' }}>Instala Aurora en cerca de un minuto</h1>
-      <p className="lead">Reply y Extract se instalan desde la Chrome Web Store. Los tres estudios se descargan desde tu cuenta, donde también está tu clave de licencia.</p>
+      <p className="lead">Las cinco extensiones de Aurora se instalan desde la Chrome Web Store. Tu clave de licencia para los estudios y Reply está en tu cuenta.</p>
 
       <article className="freebanner" style={{ marginTop: 30 }}>
         <ExtractIcon size={72} />
@@ -34,18 +33,20 @@ export default function Descargar() {
         {PRODUCTS_ES.map(p => (
           <article key={p.id} className="pcard" style={{ ['--a' as string]: p.accent, ['--b' as string]: p.accent2 }}>
             <div className="top"><PlatformIcon id={p.id} size="lg" /><span className="meta">Extensión de Chrome</span></div><h3>Estudio {p.short}</h3>
-            {STORE[p.id] ? <a className="btn primary" href={STORE[p.id]} target="_blank" rel="noreferrer">Agregar desde la Chrome Web Store</a> : <span className="note">Se instala con un archivo zip en cerca de un minuto.</span>}
-            <Link className="btn" href="/account">Descargar desde mi cuenta</Link>
+            <a className="btn primary" href={p.store} target="_blank" rel="noopener noreferrer">Agregar a Chrome ↗</a>
+            <Link className="btn" href={`/es/products/${p.slug}`}>Detalles</Link>
           </article>))}
       </div>
 
       <h2 style={{ margin: '60px 0 18px', fontSize: 30 }}>Instalar un estudio, paso a paso</h2>
       <div className="dlsteps">
-        <div className="step-card"><h3>Descarga y descomprime</h3><p className="muted" style={{ marginTop: 8 }}>En <Link href="/account" style={U}>Mi cuenta</Link> (en inglés), presiona “Download .zip” y descomprime el archivo en una carpeta que vayas a conservar.</p></div>
-        <div className="step-card"><h3>Cárgalo en Chrome</h3><p className="muted" style={{ marginTop: 8 }}>Abre <code>chrome://extensions</code>, activa el <b>Modo de desarrollador</b>, presiona <b>Cargar descomprimida</b> y elige la carpeta.</p></div>
+        <div className="step-card"><h3>Agrégalo a Chrome</h3><p className="muted" style={{ marginTop: 8 }}>Presiona <b>Agregar a Chrome</b> en el estudio que quieras y confirma. Chrome lo mantiene al día por ti.</p></div>
+        <div className="step-card"><h3>Copia tu clave de licencia</h3><p className="muted" style={{ marginTop: 8 }}>Crea una cuenta gratis o entra, y copia la clave en <Link href="/account" style={U}>Mi cuenta</Link> (en inglés). La prueba no pide tarjeta.</p></div>
         <div className="step-card"><h3>Pon tu licencia</h3><p className="muted" style={{ marginTop: 8 }}>Presiona el icono de Aurora, abre el estudio y pega tu clave en el cuadro <b>License</b>. Tu prueba o tu plan se activa de inmediato.</p></div>
       </div>
-      <p className="note" style={{ marginTop: 22 }}>Después abre <b>Start here</b> en el menú del estudio: siete pasos cortos, también en español. ¿Vas a actualizar? Descarga el zip nuevo, reemplaza los archivos de la carpeta y presiona el icono de recargar en <code>chrome://extensions</code>.</p>
+      <p className="note" style={{ marginTop: 22 }}>Después abre <b>Start here</b> en el menú del estudio: siete pasos cortos, también en español.</p>
+      <details className="faq" style={{ marginTop: 22 }}><summary style={{ cursor: 'pointer', fontWeight: 700 }}>¿Ya usas un estudio instalado con un zip?</summary>
+        <p className="muted" style={{ marginTop: 10 }}>Sigue funcionando. Para actualizarlo, descarga el zip nuevo en <Link href="/account" style={U}>Mi cuenta</Link>, reemplaza los archivos de la carpeta y presiona el icono de recargar en <code>chrome://extensions</code>. La versión de la tienda es una copia aparte: tus tareas guardadas, listas e historial no pasan a ella. Si cambias, apaga la copia vieja para que solo funcione una.</p></details>
     </div></section></main>
   );
 }

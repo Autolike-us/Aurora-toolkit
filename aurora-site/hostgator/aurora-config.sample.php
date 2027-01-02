@@ -3,7 +3,7 @@
 // Never put it inside public_html and never commit the real one.
 return [
     'site_url'   => 'https://getaurorastudios.com',
-    'launch_date' => '2026-10-15',           // the 3-month $10 all-three offer runs from this day
+    'launch_date' => '2026-10-15',           // the 6-month $10 all-three offer runs from this day
     'mail_from'  => 'no-reply@getaurorastudios.com', // create this mailbox in cPanel > Email Accounts
     // Send through the Titan mailbox (best deliverability). Leave smtp_host empty to use the server's own mail().
     'smtp_host'  => 'smtp.titan.email',
