@@ -102,7 +102,7 @@ export default function Inicio() {
         </div>
         <div className="steps">
           <div className="step"><span className="n">01</span><div><h3>Crea tu cuenta</h3><p>Tu prueba de {TRIAL_DAYS} días empieza de inmediato, sin tarjeta.</p></div></div>
-          <div className="step"><span className="n">02</span><div><h3>Instala tus estudios</h3><p>Descárgalos, cárgalos en Chrome y pega tu clave de licencia. Elige una tarea, tus objetivos y un ritmo que te sirva.</p></div></div>
+          <div className="step"><span className="n">02</span><div><h3>Instala tus estudios</h3><p>Agrégalos a Chrome y pega tu clave de licencia. Elige una tarea, tus objetivos y un ritmo que te sirva.</p></div></div>
           <div className="step"><span className="n">03</span><div><h3>Mira primero. Luego decide.</h3><p>Ve la lista completa antes. Desmarca lo que no quieras y deja que Aurora haga el resto, con pausa y salto siempre a mano.</p></div></div>
         </div>
       </div></section>

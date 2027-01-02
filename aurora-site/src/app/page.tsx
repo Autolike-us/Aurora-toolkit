@@ -100,7 +100,7 @@ export default function Home() {
         </div>
         <div className="steps">
           <div className="step"><span className="n">01</span><div><h3>Meet your new companions</h3><p>Create your Aurora account — your {TRIAL_DAYS}-day trial starts right away, no card needed.</p></div></div>
-          <div className="step"><span className="n">02</span><div><h3>Make yourself at home</h3><p>Download your studios, load them in Chrome and paste your license key. Choose a task, your targets and a pace that fits.</p></div></div>
+          <div className="step"><span className="n">02</span><div><h3>Make yourself at home</h3><p>Add your studios to Chrome and paste your license key. Choose a task, your targets and a pace that fits.</p></div></div>
           <div className="step"><span className="n">03</span><div><h3>Preview. Then decide.</h3><p>See the whole list first. Untick what you don’t want, then let Aurora do the rest — with pause and skip within reach.</p></div></div>
         </div>
       </div></section>

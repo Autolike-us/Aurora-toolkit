@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Faq } from '@/components/Faq';
+import { DemoVideo } from '@/components/DemoVideo';
 import { PlatformRow } from '@/components/PlatformIcon';
 import { ReplyPlans } from '@/components/ReplyPlans';
 import { EXTRACT_ES as EXTRACT, REPLY_ES as REPLY } from '@/lib/products.es';
@@ -46,7 +47,7 @@ export default function ReplyEs() {
 
       <section className="block" style={{ paddingBottom: 0 }}><div className="wrap">
         <div className="section-head"><div><span className="eyebrow">Míralo en 15 segundos</span><h2>Del comentario a <em>una respuesta que escribirías tú.</em></h2></div></div>
-        <div className="vidwrap"><video controls preload="none" playsInline poster="/video/aurora-reply-ad-poster.jpg" aria-label="Una demostración de 15 segundos de Aurora Reply, en inglés: abre un comentario, pide tres respuestas con tu voz, elige una y presiona Enviar tú mismo"><source src="/video/aurora-reply-ad.mp4" type="video/mp4" />Tu navegador no puede reproducir este video.</video></div>
+        <DemoVideo name="aurora-reply-ad" label="Una demostración de 15 segundos de Aurora Reply, en inglés: abre un comentario, pide tres respuestas con tu voz, elige una y presiona Enviar tú mismo" fallback="Tu navegador no puede reproducir este video." />
         <p className="muted center" style={{ fontSize: 13, marginTop: 10 }}>Video en inglés, con comentarios inventados. Aurora Reply nunca envía una respuesta por ti.</p>
       </div></section>
 

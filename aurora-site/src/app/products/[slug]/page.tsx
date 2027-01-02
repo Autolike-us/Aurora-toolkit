@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { COMMON_FEATURES, PRODUCTS, getProduct } from '@/lib/products';
+import { DemoVideo } from '@/components/DemoVideo';
 import { PlatformIcon } from '@/components/PlatformIcon';
 import { pageMeta } from '@/lib/seo';
 import { TRIAL_DAYS } from '@/lib/pricing';
@@ -30,6 +31,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="fine">Works on {p.site} in Chrome, Edge and Brave · No card for the trial, then $10/month<br />{p.short} restricts automated activity, so keep your numbers low — read the <Link href="/legal/disclaimer" style={{ textDecoration: 'underline' }}>platform disclaimer</Link>.</p>
         </div>
         <figure className="pshot"><Image src={`/studios/${p.id}-dashboard-2.webp`} alt={`Aurora ${p.short} Studio after a preview: a list of actions to approve, with checkboxes`} width={1280} height={800} priority /><figcaption>After a preview: nothing was sent, and you choose what to do for real.</figcaption></figure>
+      </div></section>
+
+      <section className="block" id="video" style={{ paddingBottom: 0 }}><div className="wrap">
+        <div className="section-head"><div><span className="eyebrow">See it in 25 seconds</span><h2>{p.short} Studio, <em>in action.</em></h2></div></div>
+        <DemoVideo name={`aurora-${p.id}-promo`} label={`A 25-second video of Aurora for ${p.short}: preview the list, approve it, and see suggested answers to comments`} fallback="Your browser cannot play this video." />
+        <p className="muted center" style={{ fontSize: 13, marginTop: 10 }}>With sample data. Nothing is sent until you approve it.</p>
       </div></section>
 
       <section className="block"><div className="wrap">

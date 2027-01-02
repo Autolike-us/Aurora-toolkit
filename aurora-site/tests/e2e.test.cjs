@@ -62,7 +62,7 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
     const buf = await zres.body();
     check('the download is a real zip containing the extension manifest', zres.ok() && buf.slice(0, 2).toString() === 'PK' && buf.includes(Buffer.from('manifest.json')));
     check('the bundled extension includes the Health check (core/audit.js) and the page shows the current version', buf.includes(Buffer.from('core/audit.js')) && /v0\.5\.11/.test(await page.textContent('.cta')));
-    check('the extract page features the Health check: five checks, a sample report image that loads, and it is linked from the top', (await page.locator('#health .auditx-item').count()) === 5 && (await page.locator('#health img').evaluate((i) => i.complete && i.naturalWidth > 500)) && (await page.locator('.xhero a[href="#health"]').count()) === 1);
+    check('the extract page features the Health check: five checks, a sample report image that loads, and it is linked from the top', (await page.locator('#health .auditx-item').count()) === 5 && (await page.locator('#health img').evaluate(async (i) => { i.scrollIntoView(); await i.decode(); return i.naturalWidth > 500; })) && (await page.locator('.xhero a[href="#health"]').count()) === 1);
     check('the extract FAQ explains the Health check and says it uses no AI service', /Health check/.test(await page.textContent('main')) && /no AI service/.test(await page.textContent('main')));
     check('the extract page lists all three platforms and the export formats', (await page.locator('.xcard').count()) === 3 && /Excel/.test(await page.textContent('.xexports')));
     await page.goto(site + '/');
@@ -124,6 +124,18 @@ const mails = () => (fs.existsSync(dir + '/mail.log') ? fs.readFileSync(dir + '/
       const found = []; for (const u of ['/download/', `/products/${id}/`, '/es/download/', `/es/products/${id}/`]) { await page.goto(site + u); found.push(await page.locator(`main a[href="https://chromewebstore.google.com/detail/${item}"]`).count()); }
       check(`the ${id} studio has its own Chrome Web Store button on the download and studio pages, in both languages`, found.join() === '1,1,1,1');
     }
+    for (const [u, name] of ['facebook', 'instagram', 'tiktok'].flatMap(p => [[`/products/${p}/`, `aurora-${p}-promo`], [`/es/products/${p}/`, `aurora-${p}-promo`]]).concat([['/extract/', 'aurora-extract-promo'], ['/es/extract/', 'aurora-extract-promo'], ['/reply/', 'aurora-reply-ad'], ['/es/reply/', 'aurora-reply-ad']])) {
+      await page.goto(site + u); const v = await page.$eval('video', v => ({ src: v.querySelector('source').getAttribute('src'), poster: v.getAttribute('poster'), preload: v.preload }));
+      const files = await Promise.all([v.src, v.poster].map(async f => { const r = await page.request.get(site + f); return r.ok() && (await r.body()).length > 10000; }));
+      check('the right video is on ' + u + ', its files exist and it loads only on play', v.src === `/video/${name}.mp4` && v.preload === 'none' && files.every(Boolean));
+    }
+    const events = n => page.evaluate(n => (window.dataLayer || []).map(a => [...a]).filter(a => a[0] === 'event' && a[1] === n).map(a => a[2]), n);
+    for (const [u, sel, product] of [['/products/tiktok/', 'main a[href*="chromewebstore"]', 'tiktok'], ['/reply/', 'main a[href*="chromewebstore"]', 'reply'], ['/es/extract/', 'main a[href*="chromewebstore"]', 'extract']]) {
+      await page.goto(site + u); await page.waitForTimeout(300); await page.evaluate(() => document.addEventListener('click', e => e.preventDefault())); await page.locator(sel).first().click();
+      const ev = await events('add_to_chrome'); check(`a click on Add to Chrome is counted once, as ${product} on ${u}`, ev.length === 1 && ev[0].product === product && ev[0].page === u);
+    }
+    await page.goto(site + '/products/facebook/'); await page.waitForTimeout(300); await page.$eval('video', v => { for (let i = 0; i < 2; i++) v.dispatchEvent(new Event('play')); });
+    check('a video play is counted once per visit to the page', (await events('video_play')).map(e => e.video).join() === 'aurora-facebook-promo');
     // What's new, and the Spanish site
     const es = await (await browser.newContext()).newPage(); es.setDefaultTimeout(15000); es.on('pageerror', e => { throw e; });
     await es.goto(site + '/whats-new/'); check('the What’s new page lists the releases with dates, newest first', await es.evaluate(() => { const d = [...document.querySelectorAll('.newslist time')].map(t => t.dateTime); return d.length > 5 && d.join() === [...d].sort().reverse().join(); }));

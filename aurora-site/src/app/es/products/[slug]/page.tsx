@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { DemoVideo } from '@/components/DemoVideo';
 import { PlatformIcon } from '@/components/PlatformIcon';
 import { TRIAL_DAYS } from '@/lib/pricing';
 import { COMMON_FEATURES_ES, PRODUCTS_ES } from '@/lib/products.es';
@@ -31,6 +32,12 @@ export default async function Estudio({ params }: { params: Promise<{ slug: stri
           <p className="fine">Funciona en {p.site} con Chrome, Edge y Brave · La prueba no pide tarjeta, luego $10 al mes<br />{p.short} restringe la actividad automática, así que mantén números bajos: lee el <Link href="/legal/disclaimer" style={{ textDecoration: 'underline' }}>aviso sobre las plataformas</Link> (en inglés).</p>
         </div>
         <figure className="pshot"><Image src={`/studios/${p.id}-dashboard-2.webp`} alt={`El Estudio ${p.short} de Aurora después de una vista previa: una lista de acciones para aprobar, con casillas`} width={1280} height={800} priority /><figcaption>Después de una vista previa: no se envió nada, y tú eliges qué hacer de verdad.</figcaption></figure>
+      </div></section>
+
+      <section className="block" id="video" style={{ paddingBottom: 0 }}><div className="wrap">
+        <div className="section-head"><div><span className="eyebrow">Míralo en 25 segundos</span><h2>El Estudio {p.short} <em>en acción.</em></h2></div></div>
+        <DemoVideo name={`aurora-${p.id}-promo`} label={`Un video de 25 segundos de Aurora para ${p.short}, en inglés: mira la lista, apruébala y recibe respuestas sugeridas`} fallback="Tu navegador no puede reproducir este video." />
+        <p className="muted center" style={{ fontSize: 13, marginTop: 10 }}>Video en inglés, con datos de ejemplo. No se envía nada hasta que tú lo apruebes.</p>
       </div></section>
 
       <section className="block"><div className="wrap">
