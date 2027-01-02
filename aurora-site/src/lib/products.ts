@@ -21,6 +21,8 @@ export interface Product {
   site: string;
   /** file name of the private release zip in the `releases` storage bucket */
   zip: string;
+  /** The live Chrome Web Store listing (NEXT_PUBLIC_CWS_<PLATFORM> can override it). */
+  store: string;
 }
 
 export const PRODUCTS: Product[] = [
@@ -43,6 +45,7 @@ export const PRODUCTS: Product[] = [
     highlights: ['Post to your groups and see what was published', 'Reply helper, lead list and customer finder', 'Approve every action before it happens'],
     priceLine: 'Reactions, comments, groups, replies and leads', best: 'My best posts',
     site: 'facebook.com', zip: 'aurora-facebook-latest.zip',
+    store: process.env.NEXT_PUBLIC_CWS_FACEBOOK || 'https://chromewebstore.google.com/detail/mhgdggccedfkkjchioggkiofobpginhb',
   },
   {
     id: 'instagram', slug: 'instagram', name: 'Aurora for Instagram', short: 'Instagram', accent: '#d62976', accent2: '#ef8430',
@@ -62,6 +65,7 @@ export const PRODUCTS: Product[] = [
     highlights: ['See who does not follow you back', 'Skip private, empty or very large accounts', 'Reply helper and best-posts report'],
     priceLine: 'Likes, comments, follows, filters and replies', best: 'My best posts',
     site: 'instagram.com', zip: 'aurora-instagram-latest.zip',
+    store: process.env.NEXT_PUBLIC_CWS_INSTAGRAM || 'https://chromewebstore.google.com/detail/mddjfdbegbpfijcacnijkjcelbjpfkpm',
   },
   {
     id: 'tiktok', slug: 'tiktok', name: 'Aurora for TikTok', short: 'TikTok', accent: '#fe2c55', accent2: '#25f4ee',
@@ -81,6 +85,7 @@ export const PRODUCTS: Product[] = [
     highlights: ['Your videos ranked by likes per 100 views', 'Skip private, empty or very large accounts', 'Reply helper for comments on your videos'],
     priceLine: 'Likes, comments, follows, filters and replies', best: 'My best videos',
     site: 'tiktok.com', zip: 'aurora-tiktok-latest.zip',
+    store: process.env.NEXT_PUBLIC_CWS_TIKTOK || 'https://chromewebstore.google.com/detail/ofdfmbjiakddebphjcegggnebhaadbho',
   },
 ];
 

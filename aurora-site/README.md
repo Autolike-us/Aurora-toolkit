@@ -10,7 +10,7 @@ Static marketing site + accounts + billing + license server, built to run on an 
 
 ## Pricing logic
 
-3-day free trial (no card, all three extensions) → **launch window** (3 months from `launch_date`): all three for **$10/month**, locked while the subscription stays active → afterwards **$10 per extension** or **$20 for all three**. Prices live in Stripe/PayPal; the API picks the launch price by date (`api/lib/pricing.php`).
+3-day free trial (no card, all three extensions) → **launch window** (6 months from `launch_date`, so until April 15, 2027): all three for **$10/month**, locked while the subscription stays active → afterwards **$10 per extension** or **$20 for all three**. Prices live in Stripe/PayPal; the API picks the launch price by date (`api/lib/pricing.php`).
 
 ## Deploy on HostGator (cPanel)
 
@@ -22,7 +22,7 @@ Static marketing site + accounts + billing + license server, built to run on an 
 6. **Check** — open `https://getaurorastudios.com/api/me`. You should see `{"ok":false,"error":"Please sign in."}`. Then sign up on the site; the confirmation email arrives; the link signs you in.
 7. **Stripe** — create 5 monthly Prices (all-3 launch $10, all-3 $20, and $10 for each extension) and put their IDs in the config. Webhook endpoint: `https://getaurorastudios.com/api/webhooks/stripe`, events `checkout.session.completed` and `customer.subscription.created|updated|deleted`. Turn on the customer portal.
 8. **PayPal** — create a Product and 5 monthly Billing Plans, put the IDs in the config. Webhook: `https://getaurorastudios.com/api/webhooks/paypal` with `BILLING.SUBSCRIPTION.*` and `PAYMENT.SALE.COMPLETED`. Keep `paypal_env` = `sandbox` until you have tested, then `live`.
-9. **Extensions** — in each extension repo: `node scripts/configure-license.cjs --api https://getaurorastudios.com --jwk '<PUBLIC_KEY_JWK>'`, then `npm run package`. Upload the zips to `aurora-releases/` named `aurora-facebook-latest.zip`, `aurora-instagram-latest.zip`, `aurora-tiktok-latest.zip`. Customers download them from their account page.
+9. **Extensions** — in each extension repo: `node scripts/configure-license.cjs --api https://getaurorastudios.com --jwk '<PUBLIC_KEY_JWK>'`, then `npm run package`. Upload the zips to `aurora-releases/` named `aurora-facebook-latest.zip`, `aurora-instagram-latest.zip`, `aurora-tiktok-latest.zip`. Customers add the studios from the Chrome Web Store; the zips stay on their account page as a backup.
 
 ## Develop & test
 

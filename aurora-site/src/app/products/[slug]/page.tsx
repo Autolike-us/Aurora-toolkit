@@ -24,6 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 style={{ fontSize: 'clamp(32px,3.7vw,50px)' }}>{p.tagline}</h1>
           <div className="cta" style={{ marginTop: 28 }}>
             <Link className="btn primary lg" href="/signup">Try it free for {TRIAL_DAYS} days <span className="arrow">→</span></Link>
+            <a className="btn lg" href={p.store} target="_blank" rel="noopener noreferrer">Add to Chrome <span className="arrow">↗</span></a>
             <Link className="demo" href="/pricing"><span className="play">$</span>See pricing</Link>
           </div>
           <p className="fine">Works on {p.site} in Chrome, Edge and Brave · No card for the trial, then $10/month<br />{p.short} restricts automated activity, so keep your numbers low — read the <Link href="/legal/disclaimer" style={{ textDecoration: 'underline' }}>platform disclaimer</Link>.</p>

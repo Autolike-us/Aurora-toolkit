@@ -114,10 +114,10 @@ function View() {
               {PRODUCTS.map(p => { const ok = a.products.includes(p.id); return (
                 <div key={p.id} className={'item' + (ok ? '' : ' lock')}>
                   <span className="name inline-id"><PlatformIcon id={p.id} size="sm" />{p.name}</span>
-                  {ok ? <button className="btn sm primary" onClick={() => download(p.id)}>Download .zip</button> : <Link className="btn sm" href="/pricing">Unlock</Link>}
+                  {ok ? <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><a className="btn sm primary" href={p.store} target="_blank" rel="noopener noreferrer">Add to Chrome ↗</a><button className="btn sm" onClick={() => download(p.id)}>Download .zip</button></span> : <Link className="btn sm" href="/pricing">Unlock</Link>}
                 </div>); })}
             </div>
-            <p className="note" style={{ marginTop: 12 }}>Install help: <Link href="/download" style={{ textDecoration: 'underline' }}>step-by-step guide</Link>.</p>
+            <p className="note" style={{ marginTop: 12 }}>Add the studio to Chrome, then paste your license key into its <b>License</b> box. Install help: <Link href="/download" style={{ textDecoration: 'underline' }}>step-by-step guide</Link>.</p>
           </div>
         </div>
         <div style={{ display: 'grid', gap: 22, alignContent: 'start' }}>

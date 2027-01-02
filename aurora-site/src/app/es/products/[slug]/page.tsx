@@ -25,6 +25,7 @@ export default async function Estudio({ params }: { params: Promise<{ slug: stri
           <h1 style={{ fontSize: 'clamp(31px,3.4vw,46px)' }}>{p.tagline}</h1>
           <div className="cta" style={{ marginTop: 28 }}>
             <Link className="btn primary lg" href="/es/signup">Probar gratis {TRIAL_DAYS} días <span className="arrow">→</span></Link>
+            <a className="btn lg" href={p.store} target="_blank" rel="noopener noreferrer">Agregar a Chrome <span className="arrow">↗</span></a>
             <Link className="demo" href="/es/pricing"><span className="play">$</span>Ver precios</Link>
           </div>
           <p className="fine">Funciona en {p.site} con Chrome, Edge y Brave · La prueba no pide tarjeta, luego $10 al mes<br />{p.short} restringe la actividad automática, así que mantén números bajos: lee el <Link href="/legal/disclaimer" style={{ textDecoration: 'underline' }}>aviso sobre las plataformas</Link> (en inglés).</p>

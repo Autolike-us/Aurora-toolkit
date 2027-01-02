@@ -4,7 +4,7 @@ export const PRICE_SINGLE = 10;
 export const PRICE_BUNDLE_LAUNCH = 10;
 export const PRICE_BUNDLE = 20;
 export const TRIAL_DAYS = 3;
-export const LAUNCH_MONTHS = 3;
+export const LAUNCH_MONTHS = 6;
 
 /** Launch date (ISO). Set LAUNCH_DATE in the environment; the offer runs for LAUNCH_MONTHS from this day. */
 export function launchStart(env: Record<string, string | undefined> = process.env): Date {
@@ -23,7 +23,7 @@ export function offerActive(now: Date = new Date(), env?: Record<string, string 
   return now >= launchStart(env) && now < launchEnd(env);
 }
 
-/** The end of the launch offer as plain text, always in UTC so it reads the same for everyone (e.g. "January 15, 2027"). */
+/** The end of the launch offer as plain text, always in UTC so it reads the same for everyone (e.g. "April 15, 2027"). */
 export function launchEndLabel(locale: string = 'en-US', env?: Record<string, string | undefined>): string {
   return launchEnd(env).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }

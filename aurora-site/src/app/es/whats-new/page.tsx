@@ -12,7 +12,7 @@ export default function Novedades() {
       <h1 style={{ fontSize: 'clamp(34px,5vw,52px)', margin: '8px 0 12px' }}>Lo nuevo en <em>Aurora</em></h1>
       <p className="lead">Los cambios que vas a notar, primero los más recientes. Muchos empezaron con una idea o un aviso de alguien que usa Aurora.</p>
       <News lang="es" />
-      <p className="note" style={{ marginTop: 30 }}>Las extensiones de la Chrome Web Store se actualizan solas. Para un estudio, descarga el zip más nuevo en <Link href="/account" style={{ textDecoration: 'underline' }}>Mi cuenta</Link>. ¿Tienes una idea? <Link href="/es/support" style={{ textDecoration: 'underline' }}>Cuéntanos</Link>.</p>
+      <p className="note" style={{ marginTop: 30 }}>Las extensiones de la Chrome Web Store se actualizan solas. ¿Instalaste un estudio con un zip? Descarga el más nuevo en <Link href="/account" style={{ textDecoration: 'underline' }}>Mi cuenta</Link>. ¿Tienes una idea? <Link href="/es/support" style={{ textDecoration: 'underline' }}>Cuéntanos</Link>.</p>
     </div></section></main>
   );
 }

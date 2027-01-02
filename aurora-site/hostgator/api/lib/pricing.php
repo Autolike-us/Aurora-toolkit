@@ -4,7 +4,7 @@ declare(strict_types=1);
 const PRODUCTS = ['facebook', 'instagram', 'tiktok'];
 const PLANS = ['bundle', 'facebook', 'instagram', 'tiktok', 'reply', 'reply_pro'];
 const TRIAL_DAYS = 3;
-const LAUNCH_MONTHS = 3;
+const LAUNCH_MONTHS = 6; // keep equal to LAUNCH_MONTHS in src/lib/pricing.ts
 
 function launch_start(): DateTimeImmutable
 {
